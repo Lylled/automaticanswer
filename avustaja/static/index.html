@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viestiavustaja – tarkistusjono</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #fff; --text: #1d2330; --muted: #667085; --border: #e3e6eb;
+    --accent: #2f6f5e; --accent-text: #fff; --urgent: #b42318; --urgent-bg: #fdecea;
+    --warn: #915b00; --warn-bg: #fff4dc; --ok: #1e6b3a; --ok-bg: #e5f4ea; --info-bg: #eef2f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --panel: #1c2027; --text: #e6e8eb; --muted: #98a2b3; --border: #2c323c;
+      --accent: #5fb39a; --accent-text: #0d1512; --urgent: #ff8a80; --urgent-bg: #3a1d1b;
+      --warn: #f5c56b; --warn-bg: #3a2f17; --ok: #7fd49a; --ok-bg: #1a3324; --info-bg: #232a34;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--panel); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; }
+  header .stats { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 18px 0 6px; color: var(--muted); }
+  textarea, input, select { width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+  textarea { resize: vertical; }
+  button { font: inherit; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .filters button.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; }
+  .item { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+  .item.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .item .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .m { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 99px; font-weight: 600; background: var(--info-bg); color: var(--muted); }
+  .b-urgent { background: var(--urgent-bg); color: var(--urgent); }
+  .b-needs_human { background: var(--warn-bg); color: var(--warn); }
+  .b-pending_review { background: var(--info-bg); color: var(--accent); }
+  .b-sent { background: var(--ok-bg); color: var(--ok); }
+  .guest-msg { background: var(--bg); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; }
+  .reasons { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  .reasons.urgent { background: var(--urgent-bg); color: var(--urgent); }
+  .reasons ul { margin: 4px 0 0; padding-left: 18px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 14px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .src { border-left: 3px solid var(--border); padding: 4px 10px; margin: 6px 0; font-size: 13px; }
+  .src.used { border-left-color: var(--accent); }
+  .src .h { font-weight: 600; }
+  .src .score { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Koivurannan mökit · viestiavustaja</h1>
+  <span class="stats" id="stats"></span>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <h2>Simuloi saapuva viesti</h2>
+      <input id="guest" placeholder="Vieraan nimi" value="Testivieras">
+      <textarea id="text" rows="4" style="margin-top:8px" placeholder="Esim. Mihin aikaan pääsemme mökkiin?"></textarea>
+      <div class="row"><button class="primary" id="send">Lähetä avustajalle</button></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Jono</h2>
+      <div class="row filters" id="filters"></div>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+  <section class="panel" id="detail"><div class="empty">Valitse viesti jonosta</div></section>
+</main>
+<script>
+const STATUS = {processing: "Käsitellään", pending_review: "Odottaa tarkistusta", needs_human: "Ihmiselle", sent: "Lähetetty", rejected: "Hylätty"};
+const FILTERS = [["", "Kaikki"], ["needs_human", "Ihmiselle"], ["pending_review", "Tarkistettavat"], ["sent", "Lähetetyt"]];
+let CATS = {}, filter = "", selected = null, lastDetailKey = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reviewer = () => { try { return localStorage.getItem("reviewer") || "isäntä"; } catch { return "isäntä"; } };
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
+function renderFilters() {
+  $("filters").innerHTML = FILTERS.map(([v, l]) => `<button data-f="${v}" class="${v === filter ? "active" : ""}">${l}</button>`).join("");
+  $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.f; renderFilters(); refresh(); });
+}
+
+async function refresh() {
+  const [msgs, st] = await Promise.all([api("/api/messages" + (filter ? "?status=" + filter : "")), api("/api/stats")]);
+  const s = st.by_status;
+  const asIs = st.sent_by_review_type["hyväksytty sellaisenaan"] || 0, sent = s.sent || 0;
+  $("stats").textContent = `Ihmiselle ${s.needs_human || 0} · tarkistettavana ${s.pending_review || 0} · lähetetty ${sent}` +
+    (sent ? ` (${Math.round(100 * asIs / sent)} % sellaisenaan)` : "");
+  $("list").innerHTML = msgs.length ? msgs.map(m => `
+    <div class="item ${m.id === selected ? "sel" : ""}" data-id="${m.id}">
+      <div class="t">${esc(m.text)}</div>
+      <div class="m">
+        ${m.urgent ? '<span class="badge b-urgent">KIIREELLINEN</span>' : ""}
+        <span class="badge b-${m.status}">${STATUS[m.status]}</span>
+        ${m.category ? `<span>${esc(CATS[m.category] || m.category)}</span>` : ""}
+        <span>#${m.id} · ${esc(m.guest_name)}</span>
+      </div>
+    </div>`).join("") : '<div class="empty">Ei viestejä</div>';
+  $("list").querySelectorAll(".item").forEach(el => el.onclick = () => { selected = +el.dataset.id; lastDetailKey = ""; refresh(); });
+  if (selected) loadDetail();
+}
+
+async function loadDetail() {
+  const m = await api("/api/messages/" + selected);
+  const key = m.id + m.status;
+  if (key === lastDetailKey) return;   // älä ylikirjoita tarkistajan keskeneräistä muokkausta
+  lastDetailKey = key;
+  const reviewable = m.status === "pending_review" || m.status === "needs_human";
+  const used = new Set(m.draft_details?.used_source_ids || []);
+  const c = m.classification;
+  const reasons = m.escalation_reasons || [];
+  $("detail").innerHTML = `
+    <h2>Viesti #${m.id} · ${esc(m.guest_name)} <span class="badge b-${m.status}">${STATUS[m.status]}</span></h2>
+    <div class="guest-msg">${esc(m.text)}</div>
+    ${reasons.length ? `<div class="reasons ${m.urgent ? "urgent" : ""}"><b>${m.status === "needs_human" ? "Vaatii ihmisen käsittelyn" : "Huomiot"}</b><ul>${reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
+    ${m.status === "processing" ? '<p class="muted">Avustaja käsittelee viestiä…</p>' : ""}
+    ${c ? `<h3>Luokittelu</h3><div class="kv">
+      <span>Luokka</span><span>${esc(CATS[c.category] || c.category)}</span>
+      <span>Varmuus</span><span>${Math.round(c.confidence * 100)} %</span>
+      <span>Kieli</span><span>${esc(c.language)}</span>
+      <span>Tiivistelmä</span><span>${esc(c.summary)}</span></div>` : ""}
+    ${reviewable || m.final_reply ? `<h3>${m.final_reply ? "Lähetetty vastaus" : m.draft ? "Vastausluonnos – muokkaa tarvittaessa" : "Kirjoita vastaus"}</h3>
+      <textarea id="reply" rows="9" ${reviewable ? "" : "disabled"}>${esc(m.final_reply || m.draft || "")}</textarea>
+      ${reviewable ? `<div class="row"><button class="primary" id="approve">Hyväksy ja lähetä</button><button id="reject">Hylkää</button></div>` : ""}` : ""}
+    ${m.sources?.length ? `<h3>Tietopohjan osumat ${m.draft ? "(korostettu = käytetty luonnoksessa)" : ""}</h3>
+      ${m.sources.map(s => `<div class="src ${used.has(s.id) ? "used" : ""}"><span class="h">${esc(s.heading)}</span> <span class="score">${s.score.toFixed(3)} · ${esc(s.id)}</span><div>${esc(s.text)}</div></div>`).join("")}` : ""}
+    ${m.history ? `<details><summary>Tapahtumahistoria</summary><div class="kv" style="margin-top:6px">${m.history.map(h => `<span>${esc(h.at)}</span><span>${esc(h.actor)}: ${esc(h.action)} ${esc(h.detail)}</span>`).join("")}</div></details>` : ""}
+  `;
+  if (reviewable) {
+    $("approve").onclick = async () => {
+      const text = $("reply").value.trim();
+      if (!text) return alert("Vastaus on tyhjä");
+      try { await api(`/api/messages/${m.id}/approve`, {method: "POST", body: JSON.stringify({reviewer: reviewer(), final_reply: text})}); }
+      catch (e) { alert(e.message); }
+      lastDetailKey = ""; refresh();
+    };
+    $("reject").onclick = async () => {
+      const reason = prompt("Hylkäyksen syy (valinnainen):") ?? null;
+      if (reason === null) return;
+      try { await api(`/api/messages/${m.id}/reject`, {method: "POST", body: JSON.stringify({reviewer: reviewer(), reason})}); }
+      catch (e) { alert(e.message); }
+      lastDetailKey = ""; refresh();
+    };
+  }
+}
+
+$("send").onclick = async () => {
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("send").disabled = true;
+  try {
+    const m = await api("/api/messages", {method: "POST", body: JSON.stringify({text, guest_name: $("guest").value})});
+    selected = m.id; lastDetailKey = ""; $("text").value = "";
+    await refresh();
+  } finally { $("send").disabled = false; }
+};
+
+(async () => {
+  CATS = await api("/api/categories");
+  renderFilters();
+  await refresh();
+  setInterval(refresh, 3000);
+})();
+</script>
+</body>
+</html>
