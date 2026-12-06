@@ -1,5 +1,7 @@
 # Majoitusvieraiden viestiavustaja
 
+Projekti on vielä mitä suurimmassa määrin kesken. 
+
 Avustaja käsittelee majoitusyrityksen vieraiden viestit. Jokaisesta viestistä se:
 
 1. **luokittelee** viestin (sisäänkirjautuminen, pysäköinti, valitus, varauksen muutos, kiireellinen, muu)
