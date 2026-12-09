@@ -55,6 +55,7 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
 | Esittely | a) README + animaatio + livedemo omalta koneelta, b) julkinen demo, c) staattinen esittelysivu | **a** | Ei kuluja eikä väärinkäytön riskiä. Vaihtoehto c voidaan lisätä myöhemmin. |
 | Kieli ja kehys | Python + FastAPI (säilyy) | hyväksytty | Nykyinen pohja on jo valmiina, ja ekosysteemi sopii ML- ja RAG-työhön. |
 | Upotus ja uudelleenjärjestys | paikalliset bge-m3 ja bge-reranker-v2-m3 | hyväksytty | Ilmaisia, monikielisiä ja bge-m3:n tulokset on jo mitattu. Haittana hitaus CPU:lla. |
+| Kieli | suomi kaikkialla / englanti kaikkialla / englanninkielinen koodi ja README, suomenkielinen aineisto ja demo | **englanti koodissa ja README:ssä, suomi aineistossa ja demossa** | Projekti aukeaa myös kansainvälisille arvioijille, ja aineisto on silti suomeksi. |
 | Kielimalli | Haiku 5.5 oletuksena, vertailuna Sonnet 5.5 | hyväksytty | Edullinen. Riittävyys mitataan arvioinnilla, ja vertailu on itsessään tulos. |
 
 ## Ratkaisu
@@ -93,8 +94,16 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   3. hybridihaku (Postgresin suomenkielinen tekstihaku ja vektorit yhdistettynä, esimerkiksi
      RRF:llä)
   4. uudelleenjärjestys: noin 50 ehdokasta, rerankerilla parhaat 5
-- **Hakumittarit.** hit@1, hit@5, MRR, recall@50 (onko oikea pala uudelleenjärjestyksen
-  ehdokkaissa) ja väärän kohteen osumien osuus.
+- **Hakumittarit.** Mittarit ovat alan vakiotermejä, jotka haastattelija tunnistaa.
+  README selittää jokaisen yhdellä virkkeellä ennen tulostaulukkoa, ja koodissa käytetään
+  luettavia nimiä (esimerkiksi `hit_rate_at_k` ja `mean_reciprocal_rank`) docstringeineen.
+  - hit@1: kuinka usein oikea pala on ensimmäisenä
+  - hit@5: kuinka usein oikea pala on viiden parhaan joukossa, eli kielimallille annettavissa
+    paloissa
+  - hit@50: kuinka usein oikea pala on rerankerin 50 ehdokkaan joukossa
+  - MRR: keskiarvo arvosta 1 / oikean palan sijoitus
+  - väärän kohteen osumien osuus: kuinka usein haku tarjoaa toisen kohteen sääntöjä. Tämä on
+    oma, kuvaavasti nimetty mittari, koska alalla ei ole sille vakiotermiä.
 - **Testikysymykset** johdetaan rakenteisesta datasta mallipohjilla ja kielimallin
   tekemillä uudelleenmuotoiluilla. Lisäksi on käsin kirjoitettu vaikeiden tapausten joukko:
   - sekaannukset kohteiden välillä
