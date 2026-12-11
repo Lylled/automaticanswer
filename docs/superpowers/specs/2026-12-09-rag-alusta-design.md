@@ -1,6 +1,6 @@
 # Suunnitelma: monen yrityksen RAG-alusta majoitusvieraiden viesteille
 
-Tila: luonnos, odottaa hyväksyntää. Päivitetty 2026-12-09.
+Tila: hyväksytty 2026-12-09, laajennus (ablaatio, viive, automaattinen vastaaminen) hyväksytty 2026-12-11.
 
 ## Tarkoitus ja miksi
 
@@ -20,7 +20,11 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   tai tuhansia tekstinpaloja. Kohteiden säännöt eroavat oikeasti toisistaan.
 - Haku mitataan vaiheittain, ja jokaisen parannuksen vaikutus näkyy luvuissa.
 - Yritysten tiedot pidetään erillään tietokantatasolla, ja erottelu testataan.
-- Mikään viesti ei lähde vieraalle ilman ihmisen hyväksyntää.
+- Selkeät tapaukset vastataan automaattisesti vain, kun deterministiset ehdot täyttyvät;
+  muut kulkevat ihmisen kautta. Automaattisen vastaamisen virheet ja hyöty mitataan.
+- Haun ratkaisut verrataan järjestelmällisesti ablaatiotutkimuksella, ja tuloksista
+  kirjoitetaan lyhyt raportti lukuineen.
+- Viive mitataan vaiheittain persentiileinä, ja hitain vaihe optimoidaan mitatusti.
 - Kaikki projektiohjeet.md:n vaatimukset täyttyvät: CI, testit, DECISIONS.md, lint,
   tyyppitarkistus ja lukitut riippuvuudet.
 
@@ -88,12 +92,22 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   aihe ja vakaa tunniste.
 - **Vieraan tunnistus.** Vieras tunnistetaan varausnumerosta palvelimella, joka päättelee
   siitä yrityksen ja kohteen. Vieras ei voi itse valita kohdetunnistetta.
-- **Kokeiluportaat.** Jokainen vaihe mitataan ja kirjataan:
-  1. vektorihaku koko aineistosta (lähtötaso, jossa kohteet sekoittuvat)
-  2. rajaus kohteeseen ja yrityksen yhteisiin palaan
-  3. hybridihaku (Postgresin suomenkielinen tekstihaku ja vektorit yhdistettynä, esimerkiksi
-     RRF:llä)
-  4. uudelleenjärjestys: noin 50 ehdokasta, rerankerilla parhaat 5
+- **Ablaatiotutkimus.** Haun osat verrataan järjestelmällisesti ruudukkona, jossa jokainen
+  yhdistelmä ajetaan samalla testijoukolla:
+  - chunkkaus: otsikoittain / kiinteä koko päällekkäisyydellä / virkeikkuna
+  - haku: pelkkä vektorihaku / hybridihaku (Postgresin suomenkielinen tekstihaku ja
+    vektorit yhdistettynä, esimerkiksi RRF:llä)
+  - uudelleenjärjestys: ei mitään / reranker (noin 50 ehdokasta, parhaat 5)
+
+  Yhdistelmiä on 3 × 2 × 2 = 12. Rajaus kohteeseen ja yrityksen yhteisiin paloihin on
+  kaikissa päällä, koska se on tietoturvaominaisuus. Sen hyöty näytetään yhdellä erillisellä
+  vertailulla ilman rajausta (lähtötaso, jossa kohteet sekoittuvat). Ruudukko mittaa vain
+  hakua paikallisilla malleilla, joten se on ilmainen. Kielimallilla arvioidaan vain parhaat
+  2–3 yhdistelmää.
+- **Oikea vastaus määritellään lähdefaktana, ei palan tunnisteena.** Testikysymyksen oikea
+  vastaus on rakenteisen datan kenttä (esimerkiksi kohde 12 / lemmikit) ja sitä vastaava
+  tekstikohta. Haku onnistuu, jos löydetty pala sisältää faktan. Näin mittaus toimii, vaikka
+  chunkkaus vaihtuu ja palojen tunnisteet muuttuvat.
 - **Hakumittarit.** Mittarit ovat alan vakiotermejä, jotka haastattelija tunnistaa.
   README selittää jokaisen yhdellä virkkeellä ennen tulostaulukkoa, ja koodissa käytetään
   luettavia nimiä (esimerkiksi `hit_rate_at_k` ja `mean_reciprocal_rank`) docstringeineen.
@@ -117,21 +131,66 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   - kustannus per viesti
 
   Ajetaan sekä Haikulla että Sonnetilla.
-- **Tulokset** tallentuvat tiedostoihin. README:hen tehdään niistä taulukko ja kaavio
-  parannusportaista.
+- **Tulokset** tallentuvat tiedostoihin. Ablaatiosta ja viiveestä kirjoitetaan lyhyt
+  englanninkielinen raportti `docs/reports/`-kansioon: taulukot, havainnot ja johtopäätökset.
+  README näyttää tiivistelmän ja kaavion ja linkittää raporttiin.
+
+### Viive
+
+- **Ajanotto jokaiseen vaiheeseen:** kyselyn upotus, haku, uudelleenjärjestys, generointi
+  ja koko putki erikseen. Kello on vaihdettavissa, jotta ajanoton yksikkötestit ovat
+  deterministisiä.
+- **Persentiilit, ei keskiarvo:** p50 kertoo tyypillisen kokemuksen, p95 ja p99 kertovat,
+  milloin järjestelmä tuntuu rikkinäiseltä. Testijoukko ajetaan läpi, ja nähdään, mikä vaihe
+  dominoi p95-viivettä.
+- **Vertailukelpoisuus:** laitteisto kirjataan, lämmittelyajot tehdään ennen mittausta ja
+  mittaukset toistetaan.
+- **Tarkkuus ja nopeus yhdessä:** jokaisesta ablaatioruudukon yhdistelmästä raportoidaan
+  sekä hit@5 että p95-viive, ja raportin kaavio näyttää niiden välisen kompromissin.
+- **Optimointi:** hitain vaihe optimoidaan (todennäköisesti CPU:lla ajettava
+  uudelleenjärjestys; keinoja esimerkiksi ehdokasmäärän pienentäminen, kevyempi malli tai
+  kvantisointi). Jokaisen optimoinnin vaikutus mitataan sekä viiveeseen että tarkkuuteen.
+- **TTFT (aika ensimmäiseen tokeniin) jätetään pois** (omistajan päätös). Vieras ei odota
+  vastausta reaaliajassa, koska luonnos kulkee tarkistuksen tai automaattisten ehtojen
+  kautta. Raportissa perustellaan, miksi mittari ei ole tässä olennainen. Erillinen
+  reaaliaikainen tietopankkinäkymä, jossa TTFT olisi olennainen, on mahdollinen myöhempi
+  lisäys.
 
 ### Viestien käsittely
 
-- **Putki:** hälytyssanat → haku → luonnos vain lähteistä → ihmisen tarkistus.
+- **Putki:** hälytyssanat → haku → luonnos vain lähteistä → päätös tasosta.
   Luonnoksessa on lähdeviitteet ja tieto, voiko kysymykseen vastata aineiston perusteella.
+- **Kolme tasoa:**
+  1. **Automaattinen vastaus.** Lähtee vain, kun kaikki ehdot täyttyvät: ei hälytyssanoja,
+     malli arvioi kysymyksen vastattavaksi, luonnoksessa on lähdeviitteet, aihe on yrityksen
+     sallimalla listalla ja deterministinen faktatarkistus menee läpi. Raha-asiat,
+     varausmuutokset ja valitukset eivät ole koskaan automaattisia.
+  2. **Luonnos ja ihmisen vahvistus.** Kaikki muu, mihin aineistosta löytyy vastaus.
+  3. **Vain ihmiselle, ilman luonnosta.** Kiireelliset tapaukset ja kysymykset, joihin
+     aineistosta ei löydy vastausta.
+- **Faktatarkistus.** Koodi vertaa luonnoksen hintoja, kellonaikoja ja muita lukuja kohteen
+  rakenteiseen dataan. Jos luonnoksessa on luku, jota datassa ei ole, viesti ei lähde
+  automaattisesti.
+- **Yrityskohtaiset asetukset.** Automaattinen vastaaminen on oletuksena pois päältä, ja
+  sallitut aiheet määritellään yrityksittäin.
+- **Varjotila ennen käyttöönottoa.** Järjestelmä merkitsee, olisiko se lähettänyt viestin
+  automaattisesti, mutta ihminen hyväksyy silti jokaisen. Mitataan, kuinka usein ihminen
+  hyväksyi tällaisen luonnoksen sellaisenaan.
+- **Mittarit:** automaattisesti lähtevien osuus (säästetty työ) ja virheiden osuus
+  automaattisesti lähteneissä (riski). Ehtojen tiukkuus valitaan testijoukon perusteella
+  tavoitteeseen, esimerkiksi nolla väärää automaattista vastausta. Injektioyritykset ja
+  kohdesekaannukset kuuluvat testeihin, joita vastaan ehdot tarkistetaan.
+- **Läpinäkyvyys:** kaikki lähetykset menevät audit-lokiin, ja vieraalle kerrotaan, että
+  vastaus on automaattinen.
 - **Luokitteluvaihe poistetaan.** Kiireellisyyden tunnistavat hälytyssanat ja luonnosmallin
   kenttä.
 - **Kielimallin vastaus validoidaan skeemalla.** Virheellisestä vastauksesta tehdään
   uusintayritys. Jos sekin epäonnistuu, viesti siirtyy ihmiselle.
 - **Lähdeviitteet tarkistetaan.** Viite lähteeseen, jota mallille ei annettu, poistetaan.
   Jos luonnoksessa ei ole yhtään viitettä, viesti siirtyy ihmiselle.
-- **Mikään polku ei lähetä viestiä** muuten kuin hyväksyntäkutsulla. Tilasiirtymä on
-  atominen.
+- **Viesti lähtee vain kahta polkua:** ihmisen hyväksyntäkutsulla tai automaattisena, kun
+  kaikki ehdot täyttyvät ja yritys on kytkenyt automaattisen vastaamisen päälle.
+  Tilasiirtymä on atominen.
 
 ### Tietoturva
 
@@ -179,7 +238,8 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   - lyhyt animaatio käytöstä
   - arkkitehtuurikuva
 - **Demo-osat:** vieraan näkymä (valitse varaus ja kirjoita viesti) sekä tarkistajan
-  näkymä (jono, luonnos, lähteet, hyväksyntä).
+  näkymä (jono, luonnos, lähteet, hyväksyntä, merkintä varjotilan päätöksestä) sekä
+  automaattisesti lähteneiden vastausten loki.
 - **Demon käynnistys** onnistuu yhdellä komennolla Docker Composella.
 
 ## Nykyisen koodin kohtalo
@@ -206,7 +266,8 @@ Nämä ovat pieniä päätöksiä, ja ne kerrotaan yhdellä rivillä:
 1. Runko: projektirakenne, CI, DECISIONS.md, Docker Compose ja Postgres (RLS mukana skeemassa alusta asti)
 2. Aineisto: YAML-skeema, generointi ja validointi
 3. Haku ja lähtötason mittaus
-4. Parannusportaat ja niiden mittaus
-5. Luonnos ja ihmisen hyväksyntä
-6. Kirjautuminen ja kattavat erottelutestit
-7. Käyttöliittymä, demo ja README
+4. Ablaatioruudukko ja raportti
+5. Luonnokset, kolmen tason päätös, faktatarkistus ja varjotila
+6. Ajanotto, viiveanalyysi ja optimointi
+7. Kirjautuminen ja kattavat erottelutestit
+8. Käyttöliittymä, demo ja README
