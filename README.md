@@ -1,6 +1,6 @@
 # Majoitusvieraiden viestiavustaja
 
-Projekti on vielä mitä suurimmassa määrin kesken. 
+Projekti on vielä mitä suurimmassa määrin kesken. Nykyinen versio palvelee yhtä kuvitteellista yritystä. Suunnitelma sen laajentamisesta monen yrityksen RAG-alustaksi on tiedostossa [`docs/superpowers/specs/2026-12-09-rag-alusta-design.md`](docs/superpowers/specs/2026-12-09-rag-alusta-design.md). Suunnitelmaa ei ole vielä toteutettu.
 
 Avustaja käsittelee majoitusyrityksen vieraiden viestit. Jokaisesta viestistä se:
 
@@ -38,15 +38,36 @@ vieraan viesti ──► POST /api/messages ──► (taustatehtävä) Pipeline
 
 | Tiedosto | Sisältö |
 |---|---|
+| `avustaja/config.py` | Asetukset (mallit, kynnysarvot, hakemistot), jotka voi ylikirjoittaa ympäristömuuttujilla |
 | `avustaja/kb.py` | Lukee tietopohjan markdown-tiedostot. Jokainen `##`-otsikko on oma hakukappaleensa, ja sillä on vakaa tunniste. |
 | `avustaja/retrieval.py` | Paikallinen upotusmalli (sentence-transformers), indeksin välimuisti ja kosinihaku |
 | `avustaja/llm.py` | Claude API: luokittelu ja luonnos Pydantic-skeemoilla (`messages.parse`) |
 | `avustaja/pipeline.py` | Päätöslogiikka: milloin luonnos tehdään ja milloin viesti siirretään ihmiselle |
 | `avustaja/db.py` | SQLite: viestit, tilat ja audit-loki (kuka hyväksyi, muokattiinko luonnosta) |
+| `avustaja/sender.py` | `Sender`-rajapinta. Demossa hyväksytyt vastaukset kirjoitetaan tiedostoon `data/outbox.jsonl`. |
 | `avustaja/main.py` | FastAPI: vastaanotto, tarkistusjono, hyväksyntä ja tilastot |
 | `avustaja/static/index.html` | Tarkistajan käyttöliittymä |
 | `tietopohja/*.md` | Talon säännöt, ohjeet ja usein kysytyt kysymykset |
-| `eval/` | 80 testikysymystä ja arviointiskripti |
+| `eval/` | 80 testikysymystä (`kysymykset.jsonl`) ja arviointiskripti (`run_eval.py`) |
+| `tests/` | Yksikkö- ja API-testit. Kielimalli ja haku korvataan testeissä valekomponenteilla. |
+| `docs/superpowers/specs/` | Suunnitelma projektin laajentamisesta |
+| `projektiohjeet.md` | Yleiset työtapa- ja laatuohjeet omille projekteille |
+
+Tietokanta, upotusindeksin välimuisti ja outbox tallentuvat kansioon `data/`, joka ei ole versionhallinnassa.
+
+### Asetukset
+
+Kaikki asetukset luetaan tiedostosta `avustaja/config.py`, ja ne voi ylikirjoittaa ympäristömuuttujilla:
+
+| Muuttuja | Oletus | Merkitys |
+|---|---|---|
+| `AVUSTAJA_LLM_MODEL` | `claude-opus-5-5` | Luokittelun ja luonnosten kielimalli |
+| `AVUSTAJA_CLASSIFY_EFFORT` / `AVUSTAJA_DRAFT_EFFORT` | `low` / `medium` | Mallin effort-taso luokittelussa ja luonnoksessa |
+| `AVUSTAJA_EMBED_MODEL` | `BAAI/bge-m3` | Upotusmalli |
+| `AVUSTAJA_TOP_K` | `4` | Haettavien kappaleiden määrä |
+| `AVUSTAJA_MIN_RETRIEVAL_SCORE` | `0.45` | Hakupisteiden kynnys, jonka alittava viesti siirtyy ihmiselle |
+| `AVUSTAJA_MIN_CONFIDENCE` | `0.6` | Luokittelun varmuus, jonka alittava viesti siirtyy ihmiselle |
+| `AVUSTAJA_KB_DIR` / `AVUSTAJA_DATA_DIR` | `tietopohja/` / `data/` | Tietopohjan ja datan hakemistot |
 
 ## Käynnistys
 
