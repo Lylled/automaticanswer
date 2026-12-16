@@ -140,6 +140,11 @@ Jokaiselle vaiheelle tehdään oma toteutussuunnitelma skillillä superpowers:wr
   Yksi askel = pieni muutos → testit → commit. Älä aloita seuraavaa vaihetta kysymättä.
 - **Isot päätökset tekee omistaja.** Esitä 2–3 vaihtoehtoa hyvine ja huonoine puolineen
   ja odota. Pienet päätökset tee itse ja kerro yhdellä rivillä (`projektiohjeet.md`, kohta 2).
+- **Toteutustapa:** lähtökohtaisesti Native (superpowers:executing-plans) eli toteutus tässä
+  istunnossa. Aliagentteja käytetään tarvittaessa, esimerkiksi tietoturvan kannalta
+  tärkeiden tehtävien (RLS) tarkistukseen.
+- **Docker ennen tietokantatestejä:** muistuta omistajaa ottamaan Docker käyttöön ennen
+  testejä, jotka tarvitsevat tietokantaa.
 - **Selitä.** Omistajan pitää ymmärtää jokainen osa. Kerro epäilmeisestä koodista
   1–2 lauseella, mitä se tekee ja mitä kannattaa tarkistaa.
 - **Ei API-kutsuja testeissä.** Kielimalli ja upotusmalli korvataan testiversioilla.

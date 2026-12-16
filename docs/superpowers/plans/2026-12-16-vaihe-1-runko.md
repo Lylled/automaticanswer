@@ -24,6 +24,8 @@ Lue myös `CLAUDE.md` ja `projektiohjeet.md`.
 - Tietokanta: psycopg 3 ja SQL suoraan. Migraatiot SQL-tiedostoina ja omalla ajurilla.
 - Vanha koodi poistetaan. Viimeinen versio tallennetaan git-tagiin `legacy-v0`.
 
+- Toteutustapa: Native (superpowers:executing-plans). Aliagentteja käytetään tarvittaessa, esimerkiksi tehtävän 4 (RLS) tarkistukseen.
+
 ## Toteuttajan pienet päätökset
 
 - Python 3.12, riippuvuudet uv:llä (`pyproject.toml` + `uv.lock`), paketin nimi `guest_rag`, src-rakenne.
