@@ -28,7 +28,7 @@ osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 | Asia | Tila |
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
-| Toteutussuunnitelma (superpowers:writing-plans) | Ei tehty. **Seuraava askel.** |
+| Toteutussuunnitelma vaiheelle 1 | `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`, odottaa omistajan tarkistusta. Muut vaiheet saavat oman suunnitelmansa, kun edellinen on valmis. |
 | Vaihe 1 (runko) | Ei aloitettu |
 | Koodi repossa | Vanha yhden yrityksen versio (`avustaja/`), jonka Claude teki 2026-11-20. Korvataan. |
 | CI, DECISIONS.md, lukitiedosto, lint, mypy, .env.example | Puuttuvat. Tulevat vaiheessa 1. |
@@ -131,7 +131,8 @@ toteutustapa, testikysymysten määrä (tavoite useita satoja) ja lukitustyökal
 7. Kirjautuminen ja kattavat erottelutestit
 8. Käyttöliittymä, demo ja README
 
-Ennen vaihetta 1 tehdään toteutussuunnitelma skillillä superpowers:writing-plans.
+Jokaiselle vaiheelle tehdään oma toteutussuunnitelma skillillä superpowers:writing-plans
+(`docs/superpowers/plans/`) ennen toteutusta.
 
 ## 6. Toimintatapa tässä projektissa
 
