@@ -1,6 +1,7 @@
 # Suunnitelma: monen yrityksen RAG-alusta majoitusvieraiden viesteille
 
-Tila: hyväksytty 2026-12-09, laajennus (ablaatio, viive, automaattinen vastaaminen) hyväksytty 2026-12-11.
+Tila: hyväksytty 2026-12-09, laajennus (ablaatio, viive, automaattinen vastaaminen) hyväksytty 2026-12-11,
+vektori-indeksi skaalautuvuuden näytteenä lisätty 2026-12-16.
 
 ## Tarkoitus ja miksi
 
@@ -61,6 +62,7 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
 | Upotus ja uudelleenjärjestys | paikalliset bge-m3 ja bge-reranker-v2-m3 | hyväksytty | Ilmaisia, monikielisiä ja bge-m3:n tulokset on jo mitattu. Haittana hitaus CPU:lla. |
 | Kieli | suomi kaikkialla / englanti kaikkialla / englanninkielinen koodi ja README, suomenkielinen aineisto ja demo | **englanti koodissa ja README:ssä, suomi aineistossa ja demossa** | Projekti aukeaa myös kansainvälisille arvioijille, ja aineisto on silti suomeksi. |
 | Kielimalli | Haiku 5.5 oletuksena, vertailuna Sonnet 5.5 | hyväksytty | Edullinen. Riittävyys mitataan arvioinnilla, ja vertailu on itsessään tulos. |
+| Vektori-indeksi | a) ei indeksiä (raakavoimahaku), b) indeksi (HNSW) | **b, ja sitä verrataan raakavoimahakuun** | Näyte skaalautuvuudesta. Tämän projektin datamäärällä raakavoimahaku voi olla parempi, joten vertailun tulos ja johtopäätös kirjataan README:hen. |
 
 ## Ratkaisu
 
@@ -155,6 +157,16 @@ mitä projekti on ja mitä mittaukset osoittavat. Haastattelussa sen voi esitell
   kautta. Raportissa perustellaan, miksi mittari ei ole tässä olennainen. Erillinen
   reaaliaikainen tietopankkinäkymä, jossa TTFT olisi olennainen, on mahdollinen myöhempi
   lisäys.
+- **Vektori-indeksi ja raakavoimahaku.** Haussa käytetään pgvectorin HNSW-indeksiä
+  näytteenä siitä, miten haku skaalautuu. Indeksiä verrataan raakavoimahakuun samalla
+  testijoukolla ja samalla kohderajauksella:
+  - viive (p50, p95)
+  - recall: kuinka suuri osa raakavoimahaun k parhaasta löytyy indeksin kautta
+  - hit@5, jotta nähdään, vaikuttaako likimääräisyys hakutulokseen
+  - riittääkö tuloksia, kun kohderajaus suodattaa indeksin ehdokkaat
+
+  Tulos ja johtopäätös (olisiko raakavoimahaku ollut tällä datamäärällä parempi)
+  kirjataan README:hen ja viiveraporttiin.
 
 ### Viestien käsittely
 
@@ -268,6 +280,6 @@ Nämä ovat pieniä päätöksiä, ja ne kerrotaan yhdellä rivillä:
 3. Haku ja lähtötason mittaus
 4. Ablaatioruudukko ja raportti
 5. Luonnokset, kolmen tason päätös, faktatarkistus ja varjotila
-6. Ajanotto, viiveanalyysi ja optimointi
+6. Ajanotto, viiveanalyysi, optimointi sekä indeksin ja raakavoimahaun vertailu
 7. Kirjautuminen ja kattavat erottelutestit
 8. Käyttöliittymä, demo ja README

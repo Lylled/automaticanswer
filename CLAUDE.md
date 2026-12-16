@@ -107,6 +107,7 @@ Omistajan tekemät päätökset (suunnitelmasta). Näitä ei muuteta kysymättä
 | Kieli ja kehys | Python + FastAPI |
 | Upotus ja uudelleenjärjestys | Paikalliset bge-m3 ja bge-reranker-v2-m3 |
 | Kielimalli | Haiku 5.5 oletuksena, Sonnet 5.5 vertailuna |
+| Vektori-indeksi | HNSW näytteenä skaalautuvuudesta. Verrataan raakavoimahakuun (viive, recall, hit@5, rajauksen vaikutus); johtopäätös README:hen. |
 | Kieli | Koodi ja README englanniksi, aineisto ja demo suomeksi |
 | Esittely | README + animaatio + livedemo omalta koneelta (Docker Compose), ei julkista demoa |
 | Ablaatio | 3 chunkkausta × 2 hakua × 2 uudelleenjärjestystä = 12 yhdistelmää, kohderajaus aina päällä |
@@ -125,7 +126,7 @@ toteutustapa, testikysymysten määrä (tavoite useita satoja) ja lukitustyökal
 3. Haku ja lähtötason mittaus
 4. Ablaatioruudukko ja raportti (`docs/reports/`, englanniksi)
 5. Luonnokset, kolmen tason päätös, faktatarkistus ja varjotila
-6. Ajanotto, viiveanalyysi ja optimointi
+6. Ajanotto, viiveanalyysi, optimointi sekä indeksin ja raakavoimahaun vertailu
 7. Kirjautuminen ja kattavat erottelutestit
 8. Käyttöliittymä, demo ja README
 
