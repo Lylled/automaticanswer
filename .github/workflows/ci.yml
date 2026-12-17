@@ -27,7 +27,7 @@ jobs:
       # skipped if this connection is missing (see tests/conftest.py).
       TEST_ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5433/postgres
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
