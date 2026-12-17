@@ -1,127 +1,76 @@
-# Majoitusvieraiden viestiavustaja
+# guest-rag
 
-Projekti on vielä mitä suurimmassa määrin kesken. Nykyinen versio palvelee yhtä kuvitteellista yritystä. Suunnitelma sen laajentamisesta monen yrityksen RAG-alustaksi on tiedostossa [`docs/superpowers/specs/2026-12-09-rag-alusta-design.md`](docs/superpowers/specs/2026-12-09-rag-alusta-design.md). Suunnitelmaa ei ole vielä toteutettu.
+[![CI](https://github.com/Lylled/automaticanswer/actions/workflows/ci.yml/badge.svg)](https://github.com/Lylled/automaticanswer/actions/workflows/ci.yml)
 
-Avustaja käsittelee majoitusyrityksen vieraiden viestit. Jokaisesta viestistä se:
+A retrieval-augmented generation (RAG) platform that drafts answers to accommodation guests'
+messages for several companies, with each company's data kept apart in one shared PostgreSQL
+database. It is a portfolio project. The aim is to measure retrieval quality and improve it
+based on the measurements, and to handle security, testing and tenant isolation properly.
 
-1. **luokittelee** viestin (sisäänkirjautuminen, pysäköinti, valitus, varauksen muutos, kiireellinen, muu)
-2. **hakee** vastauksen yrityksen omasta tietopohjasta upotusvektorihaulla (RAG)
-3. **laatii vastausluonnoksen**, jonka ihminen hyväksyy tai muokkaa ennen lähetystä
-4. **siirtää ihmiselle** kiireelliset ja epävarmat tapaukset kirjoittamatta niihin itse vastausta.
+**Status:** phase 1 of 8 is done. The project skeleton, database, migrations and tenant isolation
+work; search, data and the user interface do not exist yet. The full plan is in
+[the design document](docs/superpowers/specs/2026-12-09-rag-alusta-design.md) (in Finnish), and
+the reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 
-Yritys on kuvitteellinen ("Koivurannan mökit"), mutta rakenne on suunniteltu niin, että sen voisi viedä tuotantoon.
+## Requirements
 
-## Arkkitehtuuri
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose
+- [uv](https://docs.astral.sh/uv/) (installs Python 3.12 if needed)
 
-```
-vieraan viesti ──► POST /api/messages ──► (taustatehtävä) Pipeline
-                                              │
-          ┌───────────────────────────────────┼─────────────────────────────┐
-          ▼                                   ▼                             ▼
-  sääntöpohjainen hälytys          Claude: luokittelu           bge-m3-upotushaku
-  (vesivuoto, 112, locked out…)    (structured output)          tietopohjasta (top-4)
-          └──────────────┬────────────────────┘                             │
-                         ▼                                                  │
-              kiireellinen? ──kyllä──► IHMISELLE (ei luonnosta, ohjeet näkyviin)
-                         │ ei                                               │
-              haun paras osuma < kynnys? ──kyllä──► IHMISELLE               │
-                         │ ei                                               │
-                         ▼                                                  ▼
-              Claude: luonnos VAIN lähteistä ◄──────────────────────────────┘
-              (answerable, used_source_ids, missing_info)
-                         │
-       answerable=false / epävarma luokka ──► IHMISELLE
-                         │
-                         ▼
-               ODOTTAA TARKISTUSTA ──► ihminen: hyväksy / muokkaa / hylkää ──► lähetys
-```
-
-| Tiedosto | Sisältö |
-|---|---|
-| `avustaja/config.py` | Asetukset (mallit, kynnysarvot, hakemistot), jotka voi ylikirjoittaa ympäristömuuttujilla |
-| `avustaja/kb.py` | Lukee tietopohjan markdown-tiedostot. Jokainen `##`-otsikko on oma hakukappaleensa, ja sillä on vakaa tunniste. |
-| `avustaja/retrieval.py` | Paikallinen upotusmalli (sentence-transformers), indeksin välimuisti ja kosinihaku |
-| `avustaja/llm.py` | Claude API: luokittelu ja luonnos Pydantic-skeemoilla (`messages.parse`) |
-| `avustaja/pipeline.py` | Päätöslogiikka: milloin luonnos tehdään ja milloin viesti siirretään ihmiselle |
-| `avustaja/db.py` | SQLite: viestit, tilat ja audit-loki (kuka hyväksyi, muokattiinko luonnosta) |
-| `avustaja/sender.py` | `Sender`-rajapinta. Demossa hyväksytyt vastaukset kirjoitetaan tiedostoon `data/outbox.jsonl`. |
-| `avustaja/main.py` | FastAPI: vastaanotto, tarkistusjono, hyväksyntä ja tilastot |
-| `avustaja/static/index.html` | Tarkistajan käyttöliittymä |
-| `tietopohja/*.md` | Talon säännöt, ohjeet ja usein kysytyt kysymykset |
-| `eval/` | 80 testikysymystä (`kysymykset.jsonl`) ja arviointiskripti (`run_eval.py`) |
-| `tests/` | Yksikkö- ja API-testit. Kielimalli ja haku korvataan testeissä valekomponenteilla. |
-| `docs/superpowers/specs/` | Suunnitelma projektin laajentamisesta |
-| `projektiohjeet.md` | Yleiset työtapa- ja laatuohjeet omille projekteille |
-
-Tietokanta, upotusindeksin välimuisti ja outbox tallentuvat kansioon `data/`, joka ei ole versionhallinnassa.
-
-### Asetukset
-
-Kaikki asetukset luetaan tiedostosta `avustaja/config.py`, ja ne voi ylikirjoittaa ympäristömuuttujilla:
-
-| Muuttuja | Oletus | Merkitys |
-|---|---|---|
-| `AVUSTAJA_LLM_MODEL` | `claude-opus-5-5` | Luokittelun ja luonnosten kielimalli |
-| `AVUSTAJA_CLASSIFY_EFFORT` / `AVUSTAJA_DRAFT_EFFORT` | `low` / `medium` | Mallin effort-taso luokittelussa ja luonnoksessa |
-| `AVUSTAJA_EMBED_MODEL` | `BAAI/bge-m3` | Upotusmalli |
-| `AVUSTAJA_TOP_K` | `4` | Haettavien kappaleiden määrä |
-| `AVUSTAJA_MIN_RETRIEVAL_SCORE` | `0.45` | Hakupisteiden kynnys, jonka alittava viesti siirtyy ihmiselle |
-| `AVUSTAJA_MIN_CONFIDENCE` | `0.6` | Luokittelun varmuus, jonka alittava viesti siirtyy ihmiselle |
-| `AVUSTAJA_KB_DIR` / `AVUSTAJA_DATA_DIR` | `tietopohja/` / `data/` | Tietopohjan ja datan hakemistot |
-
-## Käynnistys
+## Getting started
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU-versio, kevyempi
-pip install -r requirements.txt
-export ANTHROPIC_API_KEY=sk-ant-...
-uvicorn avustaja.main:app --reload
+cp .env.example .env      # then change the passwords in .env
+uv sync
+make db-up                # starts PostgreSQL + pgvector (dev on 5432, tests on 5433)
+make migrate              # creates the schema and sets the app_user password
+make run                  # starts the API on http://localhost:8000
+curl localhost:8000/health
 ```
 
-Avaa http://localhost:8000. Ensimmäisellä käynnistyksellä ladataan bge-m3-malli (noin 2 Gt).
+`/health` returns `{"status": "ok", "database": "ok"}`, or HTTP 503 with
+`{"status": "degraded", "database": "unavailable"}` when the database does not answer.
 
-Testit eivät tarvitse API-avainta eivätkä upotusmallia:
+## Checks
 
 ```bash
-python -m pytest
+make check                # ruff, mypy (strict) and pytest with coverage; needs make db-up
 ```
 
-## Arviointi
+Tests that need PostgreSQL are marked `db`. Run without `TEST_ADMIN_DATABASE_URL`, they are
+skipped with a message saying so. In CI they fail instead, so they can never be skipped without
+anyone noticing. CI runs the same checks on every push and pull request.
 
-```bash
-python -m eval.run_eval --retrieval-only     # ilmainen: hakutarkkuus + kynnysarvon kalibrointi
-python -m eval.run_eval --full --limit 10    # pikatesti oikealla mallilla (maksullinen)
-python -m eval.run_eval --full               # kaikki 80 kysymystä
-```
+## Architecture
 
-Täysi ajo mittaa luokittelun tarkkuuden luokittain, kiireellisten viestien tunnistusasteen (recall), väärät hälytykset sekä sen, menikö viesti oikein ihmiselle tai luonnosvaiheeseen. Jokaisen ajon tulokset tallentuvat kansioon `eval/tulokset/`.
+- `src/guest_rag/`: the Python package.
+  - `config.py` reads settings from environment variables.
+  - `api.py` holds the FastAPI app, built by a factory so that importing it has no side effects.
+  - `db/migrate.py` is the migration runner, and `db/tenant.py` opens tenant-scoped transactions.
+- `migrations/`: numbered SQL files. Each one runs in its own transaction together with its
+  bookkeeping row, under an advisory lock, so a failed migration leaves nothing behind and two
+  runs at once are safe. Applied migrations are never edited; changes go in a new file.
+- Three database roles:
+  - the superuser runs the migrations;
+  - `guest_rag_owner` owns the tables;
+  - `app_user` is what the application connects as. It owns nothing and cannot bypass row-level
+    security.
+- Tenant isolation uses PostgreSQL row-level security (RLS). Every table with a `company_id`
+  column has RLS enabled and forced, with a policy that compares each row with the company set
+  for the current transaction (`set_config('app.company_id', ..., true)`). Queries without a
+  company see no rows, and writes for another company are rejected. Guard tests fail if a new
+  tenant table lacks RLS or a proper policy, or if a view or function could run with rights that
+  bypass RLS.
 
-### Upotusmallien vertailu (80 kysymystä, 73 joilla oikea lähde tietopohjassa)
+## Known limitations
 
-| Malli | hit@1 | hit@4 | MRR |
-|---|---|---|---|
-| multilingual-e5-small | 64,4 % | 84,9 % | 0,736 |
-| multilingual-e5-base | 74,0 % | 90,4 % | 0,823 |
-| multilingual-e5-large | 87,7 % | 95,9 % | 0,922 |
-| **BAAI/bge-m3** (valittu) | **89,0 %** | **98,6 %** | **0,931** |
-
-**Havainto:** hakupisteillä ei pysty luotettavasti erottamaan kysymyksiä, joihin tietopohjasta löytyy vastaus, niistä, joihin ei löydy. Jakaumat menevät päällekkäin välillä 0,38–0,60. Siksi kynnys (0,45) on vain karkea suodatin, ja varsinaisen tarkistuksen tekee luonnosmallin `answerable`-kenttä. Kynnys on mallikohtainen, joten se pitää kalibroida uudelleen, jos upotusmallia vaihdetaan.
-
-## Tuotantoa varten tehdyt ratkaisut
-
-- **Mitään ei lähetetä ilman ihmistä.** Lähetys tapahtuu ainoastaan `approve`-kutsussa. Tilasiirtymä on atominen, joten kaksi tarkistajaa ei voi lähettää samaa viestiä kahdesti.
-- **Kaksi kerrosta kiireellisten tunnistukseen.** Kielimallin lisäksi käytössä on sääntöpohjainen hälytyssanalista. Turha hälytys maksaa vähän, mutta ohitettu vesivuoto paljon. Hälytyssanat toimivat silloinkin, kun API ei ole käytettävissä.
-- **Häiriöt eivät pysäytä jonoa.** API-virhe, mallin kieltäytyminen tai puuttuva avain siirtää viestin ihmiselle. Viesti ei koskaan jää käsittelytilaan.
-- **Prompt injection.** Vieraan viesti on mallin syötteessä tagien sisällä, ja mallia ohjeistetaan kohtelemaan sitä datana. Luonnosmalli näkee vain haetut ohjekappaleet, ei esimerkiksi ovikoodeja.
-- **Lähdeviitteet tarkistetaan.** Jos malli viittaa lähteeseen, jota sille ei annettu, viite poistetaan. Jos luonnoksessa ei ole lainkaan lähdeviitettä, viesti siirtyy ihmiselle.
-- **Malli ei saa luvata rahaa.** Kehotteessa on kielletty lupaamasta hyvityksiä, alennuksia ja varausmuutosten vahvistuksia.
-- **Audit-loki ja laatumittari.** `/api/stats` kertoo, kuinka suuri osa luonnoksista hyväksyttiin sellaisenaan. Se on hyvä tuotantomittari luonnosten laadulle.
-
-## Jatkokehitys
-
-- [ ] Täysi arviointiajo oikealla mallilla ja tulosten kirjaaminen tähän
-- [ ] Hybridihaku (BM25 + vektorit) ja uudelleenjärjestys (reranker) vaikeille osumille, kuten "kaasun haju"
-- [ ] Integraatio oikeaan kanavaan (sähköposti, Airbnb tai Booking.com) `Sender`-rajapinnan taakse
-- [ ] Tarkistajan muokkausten keruu: muokatut vastaukset kertovat suoraan, mitä tietopohjasta puuttuu
-- [ ] **ML-laajennus:** käyttöasteen tai hinnan ennustemalli (scikit-learn / LightGBM), jonka piirteinä ovat viikonpäivä, kausi, pyhät ja tapahtumat
+- No search, data set, answer drafting or user interface yet. They come in phases 2 to 8.
+- RLS guards against application code that forgets a filter. It does not guard against SQL
+  injection: code running as `app_user` could change the company setting itself. The first line
+  of defence is that every query is parameterised, which the type checker enforces.
+- Tables are shared, so global counts leak: ids come from shared sequences, and planner
+  statistics show total row counts.
+- If setting the `app_user` password fails, the PostgreSQL server log may contain the statement
+  with the password in plain text.
+- The earlier single-company version lives in git history (commit `359335e`, to be tagged
+  `legacy-v0`). Its embedding model comparison is recorded in DECISIONS.md.
