@@ -5,8 +5,15 @@ from typing import Any
 import psycopg
 import pytest
 
-from guest_rag.db.migrate import Migration, MigrationError, apply_migrations, discover_migrations
-from tests.conftest import TestDatabase
+from guest_rag.db.migrate import (
+    Migration,
+    MigrationError,
+    apply_migrations,
+    discover_migrations,
+    main,
+    set_app_password,
+)
+from tests.conftest import TEST_APP_PASSWORD, TestDatabase, create_database, drop_database
 
 Conn = psycopg.Connection[tuple[Any, ...]]
 
@@ -103,3 +110,38 @@ def test_apply_refuses_connection_without_autocommit(scratch_database: TestDatab
         pytest.raises(MigrationError, match="autocommit"),
     ):
         apply_migrations(conn, [Migration(1, "t", "CREATE TABLE t1 (id int);")])
+
+
+def test_cli_reports_missing_settings_without_traceback(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main({}) == 1
+    err = capsys.readouterr().err
+    assert "ADMIN_DATABASE_URL" in err and "Traceback" not in err
+
+
+@pytest.mark.db
+def test_cli_reports_unreachable_database(capsys: pytest.CaptureFixture[str]) -> None:
+    env = {
+        "ADMIN_DATABASE_URL": "postgresql://postgres:s3cret@127.0.0.1:1/x",
+        "APP_DB_PASSWORD": "pw",
+    }
+    assert main(env) == 1
+    err = capsys.readouterr().err
+    assert "Cannot connect" in err and "s3cret" not in err
+
+
+@pytest.mark.db
+def test_cli_applies_then_reports_up_to_date(
+    server_admin_url: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = create_database(server_admin_url, "guest_rag_test_cli")
+    try:
+        env = {"ADMIN_DATABASE_URL": db.admin_url, "APP_DB_PASSWORD": "cli-password"}
+        assert main(env) == 0
+        assert capsys.readouterr().out.strip() == "Applied: 001_extensions_and_roles, 002_tenancy"
+        assert main(env) == 0
+        assert capsys.readouterr().out.strip() == "Up to date"
+    finally:
+        drop_database(server_admin_url, db.name)
+        # app_user is shared by the whole server: restore the password other tests use.
+        with psycopg.connect(server_admin_url, autocommit=True) as conn:
+            set_app_password(conn, TEST_APP_PASSWORD)

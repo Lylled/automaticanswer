@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test db-up db-down
+.PHONY: check lint typecheck test db-up db-down migrate
 
 # The db-test service from compose.yaml. Its password is not a secret: the server only
 # holds throwaway test data in memory. Override by setting the variable yourself.
@@ -21,3 +21,6 @@ db-up:
 
 db-down:
 	docker compose down
+
+migrate:
+	uv run --env-file .env python -m guest_rag.db.migrate

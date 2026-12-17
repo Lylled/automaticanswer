@@ -2,14 +2,23 @@
 
 A migration is a file named ``NNN_name.sql``. Files are applied in version order and each
 applied version is recorded in the ``schema_migrations`` table.
+
+Command line: ``python -m guest_rag.db.migrate`` (``make migrate``) reads ADMIN_DATABASE_URL
+and APP_DB_PASSWORD, applies pending migrations and sets the app_user password.
 """
 
+import os
 import re
+import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import psycopg
+from psycopg import sql
+
+from guest_rag.config import ConfigError, load_migration_settings
 
 # src/guest_rag/db/migrate.py -> repository root -> migrations/
 MIGRATIONS_DIR = Path(__file__).resolve().parents[3] / "migrations"
@@ -99,3 +108,46 @@ def apply_migrations(conn: psycopg.Connection[Any], migrations: list[Migration])
             raise MigrationError(f"Migration {label} failed: {e}") from e
         applied.append(migration.version)
     return applied
+
+
+def set_app_password(conn: psycopg.Connection[Any], password: str) -> None:
+    """Allow app_user to log in with ``password``.
+
+    ALTER ROLE does not accept query parameters, so the password is embedded as a quoted
+    literal with ``sql.Literal``, which escapes quotes safely. The password is never printed.
+    """
+    conn.execute(
+        sql.SQL("ALTER ROLE app_user WITH LOGIN PASSWORD {}").format(sql.Literal(password))
+    )
+
+
+def main(env: Mapping[str, str] | None = None) -> int:
+    """Apply pending migrations and set the app_user password. Return the exit status.
+
+    Expected failures (missing settings, unreachable database, failed migration) print a
+    one-line message to stderr instead of a traceback.
+    """
+    try:
+        settings = load_migration_settings(os.environ if env is None else env)
+        migrations = discover_migrations(MIGRATIONS_DIR)
+        try:
+            conn = psycopg.connect(settings.admin_database_url, autocommit=True)
+        except psycopg.OperationalError as e:
+            raise MigrationError(f"Cannot connect to the database: {e}") from e
+        with conn:
+            applied = apply_migrations(conn, migrations)
+            set_app_password(conn, settings.app_db_password)
+    except (ConfigError, MigrationError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+    if applied:
+        labels = [f"{m.version:03d}_{m.name}" for m in migrations if m.version in applied]
+        print(f"Applied: {', '.join(labels)}")
+    else:
+        print("Up to date")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

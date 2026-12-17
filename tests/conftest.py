@@ -16,8 +16,16 @@ import pytest
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
+from guest_rag.db.migrate import (
+    MIGRATIONS_DIR,
+    apply_migrations,
+    discover_migrations,
+    set_app_password,
+)
+
 TEST_APP_PASSWORD = "test-app-password"
 SCRATCH_DATABASE = "guest_rag_test_scratch"
+MIGRATED_DATABASE = "guest_rag_test"
 
 
 @dataclass(frozen=True)
@@ -72,4 +80,53 @@ def scratch_conn(scratch_database: TestDatabase) -> Iterator[psycopg.Connection[
     with psycopg.connect(scratch_database.admin_url, autocommit=True) as conn:
         conn.execute("DROP SCHEMA public CASCADE")
         conn.execute("CREATE SCHEMA public")
+        yield conn
+
+
+@dataclass(frozen=True)
+class CompanyIds:
+    a: int
+    b: int
+
+
+@pytest.fixture(scope="session")
+def migrated_database(server_admin_url: str) -> Iterator[TestDatabase]:
+    """A database with all migrations applied and two companies with one property each.
+
+    The seed rows are inserted as the superuser, which is not subject to RLS.
+    """
+    db = create_database(server_admin_url, MIGRATED_DATABASE)
+    with psycopg.connect(db.admin_url, autocommit=True) as conn:
+        apply_migrations(conn, discover_migrations(MIGRATIONS_DIR))
+        set_app_password(conn, TEST_APP_PASSWORD)
+        for company, prop in [("Company A", "Property A1"), ("Company B", "Property B1")]:
+            conn.execute(
+                "WITH c AS (INSERT INTO companies (name) VALUES (%s) RETURNING id) "
+                "INSERT INTO properties (company_id, name) SELECT id, %s FROM c",
+                (company, prop),
+            )
+    yield db
+    drop_database(server_admin_url, db.name)
+
+
+@pytest.fixture(scope="session")
+def company_ids(migrated_database: TestDatabase) -> CompanyIds:
+    with psycopg.connect(migrated_database.admin_url) as conn:
+        rows: dict[str, int] = dict(conn.execute("SELECT name, id FROM companies").fetchall())
+    return CompanyIds(a=rows["Company A"], b=rows["Company B"])
+
+
+@pytest.fixture
+def migrated_admin_conn(
+    migrated_database: TestDatabase,
+) -> Iterator[psycopg.Connection[tuple[Any, ...]]]:
+    """Superuser connection to the migrated database."""
+    with psycopg.connect(migrated_database.admin_url, autocommit=True) as conn:
+        yield conn
+
+
+@pytest.fixture
+def app_conn(migrated_database: TestDatabase) -> Iterator[psycopg.Connection[tuple[Any, ...]]]:
+    """Connection to the migrated database as app_user, the role the application uses."""
+    with psycopg.connect(migrated_database.app_url, autocommit=True) as conn:
         yield conn

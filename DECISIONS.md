@@ -100,3 +100,36 @@ and a scalability test with synthetic data are part of phase 6.
 
 **Consequences:** The comparison measures latency, recall against brute force, hit@5 and the
 effect of tenant filtering. The conclusion goes into the README.
+
+## 2026-12-16: Tenant isolation with Postgres RLS
+
+**Context:** Several companies share one database. A bug in application code (a missing
+`WHERE company_id = ...`) must not show one company's data to another.
+
+**Options:** The design chose PostgreSQL row-level security (RLS) over filtering in
+application code only (see the design's decision table).
+
+**Decision:** Decided by the owner in the design; the details below were decided in the
+phase 1 plan.
+
+- Two roles. Migrations run as the admin role, which owns all tables. The application
+  connects as `app_user`, which is not a superuser, cannot bypass RLS and owns nothing.
+- Every table with a `company_id` column, and `companies` itself, has RLS enabled and
+  forced (`FORCE` applies the policies to the table owner too).
+- The current company is set per transaction with `set_config('app.company_id', id, true)`
+  (the same as `SET LOCAL`) in `tenant_transaction()`. It ends with the transaction, so a
+  reused connection cannot carry it over. Opening a tenant transaction inside another
+  transaction is refused, because the setting would then last until the outer one ends.
+- The policies use `NULLIF(current_setting('app.company_id', true), '')::bigint`. After a
+  transaction that set the value ends, Postgres returns `''` instead of NULL; without NULLIF
+  the cast would fail. With it, a query without a company returns no rows and an insert
+  is rejected.
+- A guard test fails if any table with a `company_id` column lacks forced RLS.
+
+**Rationale:** The database enforces isolation even when application code forgets a filter.
+Per-transaction settings fit connection pooling, where one connection serves many requests.
+
+**Consequences:** Every new tenant table needs `ENABLE` and `FORCE ROW LEVEL SECURITY` and
+a policy in its migration (the guard test checks this). All tenant queries must run inside
+`tenant_transaction()`. The `app_user` password is set by the migration command from
+`APP_DB_PASSWORD`, because a SQL file cannot read environment variables.
