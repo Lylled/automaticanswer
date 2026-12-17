@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test db-up db-down migrate
+.PHONY: check lint typecheck test db-up db-down migrate run
 
 # The db-test service from compose.yaml. Its password is not a secret: the server only
 # holds throwaway test data in memory. Override by setting the variable yourself.
@@ -24,3 +24,6 @@ db-down:
 
 migrate:
 	uv run --env-file .env python -m guest_rag.db.migrate
+
+run:
+	uv run --env-file .env uvicorn guest_rag.api:app_from_env --factory --reload
