@@ -29,10 +29,10 @@ osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
 | Toteutussuunnitelma vaiheelle 1 | `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`, hyväksytty (PR #4). Muut vaiheet saavat oman suunnitelmansa, kun edellinen on valmis. |
-| Vaihe 1 (runko) | Käynnissä. Tehtävä 1 valmis (vanha koodi poistettu, uv-projekti, `config.py`, Makefile, DECISIONS.md). Seuraavaksi tehtävä 2 (Docker Compose), joka vaatii Dockerin. |
+| Vaihe 1 (runko) | Käynnissä. Tehtävät 1–2 valmiit (uv-projekti, `config.py`, Makefile, DECISIONS.md, Docker Compose ja testitietokanta). Seuraavaksi tehtävä 3 (migraatioajuri). |
 | Koodi repossa | Uusi runko `src/guest_rag/`. Vanha versio on commitissa `359335e` (tagi `legacy-v0` luotava GitHubiin, ks. vaiheen 1 tehtävä 1). |
 | DECISIONS.md, lukitiedosto, lint, mypy, .env.example | Valmiit. CI puuttuu (vaiheen 1 tehtävä 6). |
-| Testit | 5 testiä, kaikki menevät läpi (`make check`) |
+| Testit | 7 testiä, kaikki menevät läpi (`make db-up && make check`). Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan
 Clauden tekemää. Uusi koodi rakennetaan pienin askelin niin, että omistaja ymmärtää
