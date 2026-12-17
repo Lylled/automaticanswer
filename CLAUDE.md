@@ -23,77 +23,35 @@ trainee-hakuihin, ei tuote. Sen pitää osoittaa kaksi asiaa:
 Tärkein laatukriteeri: omistajan pitää pystyä perustelemaan haastattelussa jokainen
 osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 
-## 2. Nykytila (päivitetty 2026-12-16)
+## 2. Nykytila (päivitetty 2026-12-17)
 
 | Asia | Tila |
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
-| Toteutussuunnitelma vaiheelle 1 | `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`, odottaa omistajan tarkistusta. Muut vaiheet saavat oman suunnitelmansa, kun edellinen on valmis. |
-| Vaihe 1 (runko) | Ei aloitettu |
-| Koodi repossa | Vanha yhden yrityksen versio (`avustaja/`), jonka Claude teki 2026-11-20. Korvataan. |
-| CI, DECISIONS.md, lukitiedosto, lint, mypy, .env.example | Puuttuvat. Tulevat vaiheessa 1. |
-| Testit | 20 testiä, kaikki menevät läpi (`python -m pytest`) |
+| Vaihe 1 (runko) | Valmis haarassa `claude/focused-tesla-jzy6yc` (suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`), odottaa PR:ää mainiin. RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
+| Seuraavaksi | Vaiheen 2 (aineisto) toteutussuunnitelma skillillä superpowers:writing-plans. |
+| Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant), `migrations/` 001–003, `tests/`. |
+| Testit ja CI | 44 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
+| Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Branch protection mainille puuttuu. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan
 Clauden tekemää. Uusi koodi rakennetaan pienin askelin niin, että omistaja ymmärtää
 jokaisen osan.
 
-## 3. Vanha koodi: mitä se tekee ja miksi
+## 3. Vanha koodi
 
-Vanha versio palvelee yhtä kuvitteellista yritystä (Koivurannan mökit). Sitä kannattaa
-lukea, koska suunnitelma ottaa siitä mukaan ideoita ja yksittäisiä paloja.
+Vanha yhden yrityksen versio (`avustaja/`, Koivurannan mökit) poistettiin vaiheessa 1. Se
+löytyy commitista `359335e` (tagi `legacy-v0`). Suunnitelman mukaan siitä otetaan myöhemmissä
+vaiheissa uudelleen kirjoitettuina:
 
-### Putki
-
-```
-POST /api/messages → tallennus tilaan "processing" → taustatehtävä:
-  1. haku: bge-m3-upotus, kosinihaku, 4 parasta kappaletta
-  2. hälytyssanat (regex) + Claude-luokittelu
-  3. kiireellinen?                → needs_human, ei luonnosta (haetut ohjeet näytetään)
-  4. paras hakupiste < 0.45?      → needs_human, ei luonnosta
-  5. Claude-luonnos vain lähteistä (answerable, used_source_ids, missing_info)
-  6. answerable=false, ei viitteitä tai luokittelun varmuus < 0.6 → needs_human
-  7. muuten                       → pending_review
-Ihminen: approve (→ sent, lähetys outboxiin) tai reject (→ rejected)
-```
-
-### Moduulit
-
-| Tiedosto | Rooli | Huomioita |
-|---|---|---|
-| `avustaja/config.py` | Asetukset dataclassina, ympäristömuuttujat `AVUSTAJA_*` | Oletusmalli on Opus; suunnitelmassa Haiku 5.5 |
-| `avustaja/kb.py` | Markdown → kappaleet. Jokainen `##`-otsikko on oma kappaleensa, tunniste `tiedosto#otsikko-slug`. | Päällekkäiset tunnisteet ovat virhe |
-| `avustaja/retrieval.py` | `Retriever`-protokolla, `Embedder` (sentence-transformers, lazy import), numpy-kosinihaku, indeksin välimuisti hashilla | Protokolla mahdollistaa valekomponentit testeissä |
-| `avustaja/llm.py` | Claude `messages.parse` + Pydantic-skeemat `Classification` ja `Draft`. Kaikki API-virheet muutetaan `LLMUnavailable`-poikkeukseksi. | Vieraan viesti `<vieraan_viesti>`-tageissa; keksityt lähdeviitteet poistetaan |
-| `avustaja/pipeline.py` | Päätöslogiikka ja hälytyssanat (`URGENT_PATTERNS`) | Ei lähetä mitään itse |
-| `avustaja/db.py` | SQLite: `messages` ja `audit_log`. `mark_reviewed` on atominen tilasiirtymä (`UPDATE … WHERE status IN …`). | |
-| `avustaja/sender.py` | `Sender`-protokolla, demossa `data/outbox.jsonl` | |
-| `avustaja/main.py` | FastAPI-tehdas `create_app()`, riippuvuudet injektoitavissa | Moduulitason `app = create_app()` luo `data/`-kansion jo importissa |
-| `avustaja/static/index.html` | Tarkistajan käyttöliittymä, ei build-vaihetta | Käyttäjän syöte escapetaan `esc()`-funktiolla |
-| `eval/run_eval.py`, `eval/kysymykset.jsonl` | 80 testikysymystä; hakumittarit (hit@1, hit@4, MRR), kynnyksen kalibrointi, täysi ajo Claudella | Tulokset `eval/tulokset/` (gitignore) |
-| `tests/` | `FakeLLM` ja `FakeRetriever` (`conftest.py`). Ei API-kutsuja eikä upotusmallia. | |
-
-### Vanhan koodin ratkaisut ja perustelut
-
-- **Mitään ei lähetetä ilman ihmistä.** Lähetys tapahtuu vain `approve`-kutsussa.
-  Atominen tilasiirtymä estää saman viestin lähettämisen kahdesti. Jos lähetys
-  epäonnistuu, viesti palautetaan jonoon.
-- **Kaksi kerrosta kiireellisten tunnistukseen.** Hälytyssanat toimivat, vaikka API ei
-  vastaisi. Turha hälytys maksaa vähän, ohitettu vesivuoto paljon.
-- **Häiriö ei jätä viestiä jumiin.** Mikä tahansa virhe siirtää viestin ihmiselle.
-- **Hakupisteiden kynnys on vain karkea suodatin.** Mittaus näytti, että vastattavien ja
-  vastaamattomien kysymysten pistejakaumat menevät päällekkäin (0,38–0,60). Varsinainen
-  tarkistus on luonnosmallin `answerable`-kenttä. Kynnys on mallikohtainen.
-- **Upotusmalli bge-m3** valittiin mittaamalla neljä mallia (hit@1 89,0 %, hit@4 98,6 %,
-  MRR 0,931). Tulokset ovat README:ssä.
-
-### Mitä uuteen otetaan ja mitä poistetaan (suunnitelman mukaan)
-
-- **Otetaan:** hälytyssanat, lähdeviitteiden tarkistus, arvioinnin pohja, `LLMUnavailable`-malli
-  virheille, atominen tilasiirtymä, protokollat ja valekomponentit testeissä.
-- **Poistetaan:** luokitteluvaihe (kiireellisyyden tunnistavat hälytyssanat ja luonnosmallin
-  kenttä), vanha tietopohja (`tietopohja/`), SQLite ja numpy-haku.
-- `projektiohjeet.md` säilyy.
+- hälytyssanat kiireellisille viesteille (vesivuoto, 112, lukkiutuminen): toimivat, vaikka API ei vastaa
+- lähdeviitteiden tarkistus (keksityt viitteet poistetaan) ja vieraan viesti omissa tageissaan
+- `LLMUnavailable`: kaikki API-virheet yhdeksi poikkeukseksi, ja virhe siirtää viestin ihmiselle
+- atominen tilasiirtymä (`UPDATE … WHERE status IN …`), jottei samaa viestiä lähetetä kahdesti
+- protokollat ja valekomponentit (`FakeLLM`, `FakeRetriever`) testeissä
+- arvioinnin pohja (hit@k, MRR, kynnyksen kalibrointi). Havainto: hakupisteiden jakaumat menevät
+  päällekkäin, joten kynnys on vain karkea suodatin ja varsinainen tarkistus on luonnosmallin
+  `answerable`-kenttä.
 
 ## 4. Tehdyt päätökset
 
@@ -169,19 +127,17 @@ Jokaiselle vaiheelle tehdään oma toteutussuunnitelma skillillä superpowers:wr
 | Iso muutos ydinlogiikkaan | egm-lite (omistaja käynnistää; voit ehdottaa) |
 | Käyttöliittymä (vaihe 8) | frontend-design |
 
-## 8. Komennot (vanha koodi)
+## 8. Komennot
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python -m pytest                              # ei tarvitse API-avainta eikä upotusmallia
-uvicorn avustaja.main:app --reload            # vaatii ANTHROPIC_API_KEY:n ja lataa bge-m3:n (~2 Gt)
-python -m eval.run_eval --retrieval-only      # ilmainen hakumittaus
-python -m eval.run_eval --full --limit 10     # maksullinen
+cp .env.example .env          # kerran
+uv sync
+make db-up                    # PostgreSQL + pgvector: kehitys 5432, testit 5433
+make migrate                  # migraatiot ja app_user-salasana .env:stä
+make run                      # API osoitteessa http://localhost:8000
+make check                    # ruff, mypy, pytest + kattavuus (vaatii make db-up)
+make db-down
 ```
-
-Vaiheessa 1 nämä korvautuvat Docker Composella ja komennolla `make check`.
-Päivitä tämä osio silloin.
 
 ## 9. Tämän tiedoston ylläpito
 
