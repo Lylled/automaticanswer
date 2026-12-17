@@ -145,3 +145,23 @@ def test_cli_applies_then_reports_up_to_date(
         # app_user is shared by the whole server: restore the password other tests use.
         with psycopg.connect(server_admin_url, autocommit=True) as conn:
             set_app_password(conn, TEST_APP_PASSWORD)
+
+
+@pytest.mark.db
+def test_cli_reports_password_failure_without_traceback(
+    server_admin_url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def fail(conn: Conn, password: str) -> None:
+        raise psycopg.errors.InsufficientPrivilege("permission denied to alter role")
+
+    monkeypatch.setattr("guest_rag.db.migrate.set_app_password", fail)
+    db = create_database(server_admin_url, "guest_rag_test_cli")
+    try:
+        env = {"ADMIN_DATABASE_URL": db.admin_url, "APP_DB_PASSWORD": "pw"}
+        assert main(env) == 1
+        err = capsys.readouterr().err
+        assert "app_user password" in err and "Traceback" not in err
+    finally:
+        drop_database(server_admin_url, db.name)

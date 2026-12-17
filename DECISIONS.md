@@ -112,10 +112,15 @@ application code only (see the design's decision table).
 **Decision:** Decided by the owner in the design; the details below were decided in the
 phase 1 plan.
 
-- Two roles. Migrations run as the admin role, which owns all tables. The application
-  connects as `app_user`, which is not a superuser, cannot bypass RLS and owns nothing.
+- Three roles. Migrations connect as the superuser, but create every table, view and
+  function as `guest_rag_owner` (`SET LOCAL ROLE guest_rag_owner` at the top of the
+  migration). The application connects as `app_user`, which owns nothing. Neither role is a
+  superuser or can bypass RLS.
 - Every table with a `company_id` column, and `companies` itself, has RLS enabled and
-  forced (`FORCE` applies the policies to the table owner too).
+  forced. `FORCE` applies the policies to the table owner too. This only works because the
+  owner is not a superuser: superusers always bypass RLS. The first version let the
+  superuser own the tables; a review on 2026-12-17 showed that `FORCE` then did nothing and
+  that a view owned by the superuser showed every company's rows to `app_user`.
 - The current company is set per transaction with `set_config('app.company_id', id, true)`
   (the same as `SET LOCAL`) in `tenant_transaction()`. It ends with the transaction, so a
   reused connection cannot carry it over. Opening a tenant transaction inside another
@@ -124,12 +129,18 @@ phase 1 plan.
   transaction that set the value ends, Postgres returns `''` instead of NULL; without NULLIF
   the cast would fail. With it, a query without a company returns no rows and an insert
   is rejected.
-- A guard test fails if any table with a `company_id` column lacks forced RLS.
+- Guard tests fail if a tenant table lacks forced RLS or a policy that compares with
+  `app.company_id`, or if a tenant table, view or `SECURITY DEFINER` function is owned by a
+  role that bypasses RLS.
 
 **Rationale:** The database enforces isolation even when application code forgets a filter.
 Per-transaction settings fit connection pooling, where one connection serves many requests.
 
-**Consequences:** Every new tenant table needs `ENABLE` and `FORCE ROW LEVEL SECURITY` and
-a policy in its migration (the guard test checks this). All tenant queries must run inside
+**Consequences:** Every migration that creates objects starts with
+`SET LOCAL ROLE guest_rag_owner`, and every new tenant table needs `ENABLE` and
+`FORCE ROW LEVEL SECURITY` and a policy (the guard tests check both).
+RLS protects against application code that forgets a filter. It does not protect against
+SQL injection: code running as `app_user` could change `app.company_id` itself. The first
+line of defence is that all queries are parameterised, which the type checker enforces. All tenant queries must run inside
 `tenant_transaction()`. The `app_user` password is set by the migration command from
 `APP_DB_PASSWORD`, because a SQL file cannot read environment variables.

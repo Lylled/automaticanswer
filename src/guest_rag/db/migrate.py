@@ -100,6 +100,9 @@ def apply_migrations(conn: psycopg.Connection[Any], migrations: list[Migration])
                 # Passed as bytes: psycopg's type hints accept only literal strings or bytes
                 # as a query, which guards against building SQL from user input.
                 conn.execute(migration.sql.encode())
+                # A migration may switch role (SET LOCAL ROLE guest_rag_owner). Switch back
+                # so the bookkeeping row is written by the role that owns schema_migrations.
+                conn.execute("RESET ROLE")
                 conn.execute(
                     "INSERT INTO schema_migrations (version, name) VALUES (%s, %s)",
                     (migration.version, migration.name),
@@ -136,7 +139,10 @@ def main(env: Mapping[str, str] | None = None) -> int:
             raise MigrationError(f"Cannot connect to the database: {e}") from e
         with conn:
             applied = apply_migrations(conn, migrations)
-            set_app_password(conn, settings.app_db_password)
+            try:
+                set_app_password(conn, settings.app_db_password)
+            except psycopg.Error as e:
+                raise MigrationError(f"Setting the app_user password failed: {e}") from e
     except (ConfigError, MigrationError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
