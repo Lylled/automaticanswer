@@ -129,6 +129,9 @@ phase 1 plan.
   transaction that set the value ends, Postgres returns `''` instead of NULL; without NULLIF
   the cast would fail. With it, a query without a company returns no rows and an insert
   is rejected.
+- Least privilege (migration 003): `app_user` may only read `companies`, and no role but
+  `app_user` may connect to the database or create temporary tables in it (PostgreSQL
+  grants both to every role by default).
 - Guard tests fail if a tenant table lacks forced RLS or a policy that compares with
   `app.company_id`, or if a tenant table, view or `SECURITY DEFINER` function is owned by a
   role that bypasses RLS.
@@ -141,6 +144,9 @@ Per-transaction settings fit connection pooling, where one connection serves man
 `FORCE ROW LEVEL SECURITY` and a policy (the guard tests check both).
 RLS protects against application code that forgets a filter. It does not protect against
 SQL injection: code running as `app_user` could change `app.company_id` itself. The first
-line of defence is that all queries are parameterised, which the type checker enforces. All tenant queries must run inside
+line of defence is that all queries are parameterised, which the type checker enforces.
+Shared tables leak global counts: ids come from shared sequences, and planner statistics
+show total row counts. Avoiding that would need random ids (UUID) or a database per
+company; it is accepted as a known limitation. All tenant queries must run inside
 `tenant_transaction()`. The `app_user` password is set by the migration command from
 `APP_DB_PASSWORD`, because a SQL file cannot read environment variables.

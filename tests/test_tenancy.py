@@ -213,3 +213,39 @@ def test_tenant_transaction_refuses_to_nest(app_conn: Conn, company_ids: Company
     with app_conn.transaction(), pytest.raises(RuntimeError):  # noqa: SIM117
         with tenant_transaction(app_conn, company_ids.a):
             pass
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "UPDATE companies SET name = name",
+        "DELETE FROM companies",
+        "INSERT INTO companies (name) VALUES ('New')",
+    ],
+)
+def test_app_user_can_only_read_companies(
+    app_conn: Conn, company_ids: CompanyIds, statement: str
+) -> None:
+    # Least privilege: nothing in the application changes the companies table yet.
+    with (
+        pytest.raises(psycopg.errors.InsufficientPrivilege, match="permission denied"),
+        tenant_transaction(app_conn, company_ids.a) as c,
+    ):
+        c.execute(statement.encode())
+
+
+def test_public_cannot_connect_or_create_temp_tables(migrated_admin_conn: Conn) -> None:
+    # PostgreSQL grants CONNECT and TEMPORARY on every database to PUBLIC (every role) by
+    # default. acldefault() supplies those defaults when no privileges were changed.
+    public_privileges = migrated_admin_conn.execute(
+        """
+        SELECT a.privilege_type FROM pg_database d,
+            aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a
+        WHERE d.datname = current_database() AND a.grantee = 0
+        """
+    ).fetchall()
+    assert public_privileges == []
+    temp = migrated_admin_conn.execute(
+        "SELECT has_database_privilege('app_user', current_database(), 'TEMPORARY')"
+    ).fetchone()
+    assert temp == (False,)

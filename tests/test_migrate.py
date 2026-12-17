@@ -6,6 +6,7 @@ import psycopg
 import pytest
 
 from guest_rag.db.migrate import (
+    MIGRATIONS_DIR,
     Migration,
     MigrationError,
     apply_migrations,
@@ -137,7 +138,11 @@ def test_cli_applies_then_reports_up_to_date(
     try:
         env = {"ADMIN_DATABASE_URL": db.admin_url, "APP_DB_PASSWORD": "cli-password"}
         assert main(env) == 0
-        assert capsys.readouterr().out.strip() == "Applied: 001_extensions_and_roles, 002_tenancy"
+        expected = ", ".join(
+            f"{m.version:03d}_{m.name}" for m in discover_migrations(MIGRATIONS_DIR)
+        )
+        assert expected.startswith("001_extensions_and_roles, 002_tenancy")
+        assert capsys.readouterr().out.strip() == f"Applied: {expected}"
         assert main(env) == 0
         assert capsys.readouterr().out.strip() == "Up to date"
     finally:
