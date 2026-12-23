@@ -1,0 +1,12 @@
+# Lähes sama nimi kuin Kelorinteellä, mutta lemmikit ovat täällä kiellettyjä.
+nimi: Keloranne
+alkupera: kasin
+osoite: Kelotie 15, Lumotunturi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Kelohirsinen huoneisto rinteen lähellä.
+saannot:
+  lemmikit:
+    sallittu: false
+  jatteet:
+    paikka: jatekatos

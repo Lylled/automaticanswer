@@ -1,0 +1,48 @@
+# Monta poikkeusta yrityksen sääntöihin.
+nimi: Taiteilijan ateljee
+alkupera: kasin
+osoite: Verstaskuja 3, Uusisatama
+vieraita_enintaan: 5
+makuuhuoneita: 2
+kuvaus: Entinen ateljee, jossa on korkeat ikkunat ja paljon taidetta seinillä.
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: true
+    takaraja_klo: "21:00"
+    aikainen_mahdollinen: false
+  lahto:
+    viimeistaan: "10:00"
+    myohainen_mahdollinen: false
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: postiluukku
+  lisavieraat:
+    sallittu: true
+    enintaan: 1
+    maksu_eur_hlo_yo: 30
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  vuoteet:
+    erotettavissa: false
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 10
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 60
+    lahtotehtavat: [astiat, roskat, imurointi]
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: true
+    maksu_eur_vrk: 15
+    sahkoauton_lataus: false
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 5
+  televisio:
+    tyyppi: ei

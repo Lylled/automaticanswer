@@ -1,0 +1,31 @@
+nimi: Lepola
+alkupera: generoitu
+osoite: Rantatie 34, Hopeajärvi
+vieraita_enintaan: 2
+makuuhuoneita: 1
+kuvaus: Hirsimökki aivan veden äärellä.
+saannot:
+  lahto:
+    viimeistaan: "10:00"
+    myohainen_mahdollinen: false
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 10
+    enintaan: 3
+  lisavieraat:
+    sallittu: false
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  loppusiivous:
+    tapa: itse
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - imurointi
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 100
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 8

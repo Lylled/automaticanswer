@@ -1,0 +1,15 @@
+nimi: Tunturituuli
+alkupera: generoitu
+osoite: Porokuja 5, Lumotunturi
+vieraita_enintaan: 6
+makuuhuoneita: 3
+kuvaus: Kelohirsinen huoneisto rauhallisen kujan päässä.
+saannot:
+  avaimet:
+    tapa: koodilukko
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  peruutus:
+    maksuton_viimeistaan_vrk: 7
+    myohainen_veloitus_prosentti: 50

@@ -1,0 +1,20 @@
+nimi: Puutalokoti
+alkupera: generoitu
+osoite: Satamakatu 33, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Remontoitu asunto vanhassa kivitalossa.
+saannot:
+  saapuminen:
+    alkaen: "15:00"
+    takaraja: false
+    aikainen_mahdollinen: false
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: avainboksi
+  internet:
+    saatavilla: true
+    nopeus_mbit: 100
+    maksu_eur_vrk: 0
+    salasana_loytyy: viesti

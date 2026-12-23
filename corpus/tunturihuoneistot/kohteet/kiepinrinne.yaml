@@ -1,0 +1,23 @@
+nimi: Kiepinrinne
+alkupera: generoitu
+osoite: Latutie 13, Lumotunturi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Nykyaikainen huoneisto lähellä hiihtokeskuksen palveluita.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: false
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "16:00"
+    aikainen_maksu_eur: 25
+  avaimet:
+    tapa: koodilukko
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 10
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: false

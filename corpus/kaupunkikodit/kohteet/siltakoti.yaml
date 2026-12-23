@@ -1,0 +1,33 @@
+nimi: Siltakoti
+alkupera: generoitu
+osoite: Satamakatu 6, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Hiljainen asunto sisäpihan puolella.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 20
+    enintaan: 3
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 70
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - lakanat
+    - imurointi
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 0
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "07:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 14
+    myohainen_veloitus_prosentti: 30
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: true

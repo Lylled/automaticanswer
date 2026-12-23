@@ -1,0 +1,35 @@
+nimi: Kanavakoti
+alkupera: generoitu
+osoite: Satamakatu 12, Uusisatama
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Käytännöllinen asunto hyvien kulkuyhteyksien varrella.
+saannot:
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: false
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 100
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - lakanat
+    - imurointi
+  jatteet:
+    paikka: jatekatos
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: false
+    maksu_eur_vrk: 5
+    sahkoauton_lataus: true
+  peruutus:
+    maksuton_viimeistaan_vrk: 21
+    myohainen_veloitus_prosentti: 50
+  internet:
+    saatavilla: true
+    nopeus_mbit: 10
+    maksu_eur_vrk: 3
+    salasana_loytyy: opaskansio
+  televisio:
+    tyyppi: ei

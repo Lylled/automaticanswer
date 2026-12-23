@@ -1,0 +1,29 @@
+nimi: Satamakoti
+alkupera: generoitu
+osoite: Asemakatu 15, Uusisatama
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Käytännöllinen asunto hyvien kulkuyhteyksien varrella.
+saannot:
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: keittion_poyta
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 15
+  peruutus:
+    maksuton_viimeistaan_vrk: 3
+    myohainen_veloitus_prosentti: 100
+  internet:
+    saatavilla: true
+    nopeus_mbit: 300
+    maksu_eur_vrk: 0
+    salasana_loytyy: reitittimen_tarra
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: true

@@ -1,0 +1,28 @@
+nimi: Teatterikulma
+alkupera: generoitu
+osoite: Asemakatu 55, Uusisatama
+vieraita_enintaan: 2
+makuuhuoneita: 1
+kuvaus: Remontoitu asunto vanhassa kivitalossa.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 10
+    enintaan: 3
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  loppusiivous:
+    tapa: itse
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - imurointi
+  pysakointi:
+    paikkoja: 3
+    varattava_etukateen: false
+    maksu_eur_vrk: 5
+    sahkoauton_lataus: false
+  hiljaisuus:
+    alkaa: "21:00"
+    paattyy: "07:00"

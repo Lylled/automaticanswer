@@ -1,0 +1,37 @@
+nimi: Koivula
+alkupera: generoitu
+osoite: Saunapolku 32, Hopeajärvi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Rauhallinen mökki metsän reunassa.
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: true
+    takaraja_klo: "23:00"
+    aikainen_mahdollinen: false
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "12:00"
+    myohainen_maksu_eur: 0
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: postiluukku
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 12
+    enintaan: 2
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 10
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 120
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - imurointi

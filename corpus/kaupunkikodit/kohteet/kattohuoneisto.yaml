@@ -1,0 +1,15 @@
+nimi: Kattohuoneisto
+alkupera: generoitu
+osoite: Torikatu 58, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Kompakti asunto lähellä keskustan palveluita.
+saannot:
+  jatteet:
+    paikka: kellari
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 15
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: false

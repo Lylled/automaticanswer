@@ -1,0 +1,16 @@
+nimi: Porokello
+alkupera: generoitu
+osoite: Rinnetie 57, Lumotunturi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Nykyaikainen huoneisto lähellä hiihtokeskuksen palveluita.
+saannot:
+  avaimet:
+    tapa: koodilukko
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: true

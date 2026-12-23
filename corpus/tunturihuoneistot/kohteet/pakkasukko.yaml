@@ -1,0 +1,20 @@
+nimi: Pakkasukko
+alkupera: generoitu
+osoite: Kelokuja 34, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Huoneisto rinteen juurella, hissille pääsee kävellen.
+saannot:
+  avaimet:
+    tapa: koodilukko
+  lisavieraat:
+    sallittu: true
+    enintaan: 1
+    maksu_eur_hlo_yo: 10
+  pysakointi:
+    paikkoja: 2
+    varattava_etukateen: true
+    maksu_eur_vrk: 5
+    sahkoauton_lataus: true
+  televisio:
+    tyyppi: ei

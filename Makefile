@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test db-up db-down migrate run
+.PHONY: check lint typecheck test db-up db-down migrate run corpus-properties
 
 # The db-test service from compose.yaml. Its password is not a secret: the server only
 # holds throwaway test data in memory. Override by setting the variable yourself.
@@ -27,3 +27,7 @@ migrate:
 
 run:
 	uv run --env-file .env uvicorn guest_rag.api:app_from_env --factory --reload
+
+# Draws the generated properties of corpus/ again. Free and always gives the same result.
+corpus-properties:
+	uv run python -m guest_rag.corpus.properties

@@ -1,0 +1,19 @@
+nimi: Huurre
+alkupera: generoitu
+osoite: Latutie 53, Lumotunturi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Tilava huoneisto, jonka ikkunoista näkee tunturille.
+saannot:
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  pysakointi:
+    paikkoja: 0
+  sauna:
+    tyyppi: ei
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "08:00"
+  televisio:
+    tyyppi: ei

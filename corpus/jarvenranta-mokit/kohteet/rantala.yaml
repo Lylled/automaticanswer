@@ -1,0 +1,33 @@
+nimi: Rantala
+alkupera: generoitu
+osoite: Mökkitie 51, Hopeajärvi
+vieraita_enintaan: 6
+makuuhuoneita: 3
+kuvaus: Valoisa mökki, jonka terassilta näkee järvelle.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: false
+    aikainen_mahdollinen: false
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  vuoteet:
+    erotettavissa: false
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 80
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - imurointi
+  jatteet:
+    paikka: piha
+  internet:
+    saatavilla: true
+    nopeus_mbit: 10
+    maksu_eur_vrk: 5
+    salasana_loytyy: reitittimen_tarra
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: true

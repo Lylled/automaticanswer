@@ -1,0 +1,31 @@
+nimi: Suvikallio
+alkupera: generoitu
+osoite: Lahdentie 15, Hopeajärvi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Rauhallinen mökki metsän reunassa.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: true
+    takaraja_klo: "23:00"
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "12:00"
+    aikainen_maksu_eur: 25
+  lahto:
+    viimeistaan: "10:00"
+    myohainen_mahdollinen: false
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  jatteet:
+    paikka: piha
+  hiljaisuus:
+    alkaa: "21:00"
+    paattyy: "07:00"
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 12

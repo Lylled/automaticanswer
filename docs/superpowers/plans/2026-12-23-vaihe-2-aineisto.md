@@ -246,7 +246,7 @@ asiallinen, hiihtokeskus esitemäinen ja pidempi.
 poikkeavan säännön on erottava yrityksen säännöstä. Nimet ja kadut tulevat yritystyypin
 listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat yritystyyppiin.
 
-- [ ] **Step 1: Kirjoita epäonnistuvat testit `test_properties.py`**
+- [x] **Step 1: Kirjoita epäonnistuvat testit `test_properties.py`**
   - `test_same_seed_gives_same_properties` ja `test_different_seed_gives_different_properties`.
   - `test_every_override_differs_from_company_rule`.
   - `test_each_property_overrides_three_to_seven_topics`.
@@ -254,10 +254,10 @@ listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat 
   - `test_too_many_properties_raises`: määrä yli nimilistan → `CorpusError`.
   - `test_written_files_load_back_equal`: kirjoitus ja luku antavat samat oliot (kellonajat lainausmerkeissä).
   - `test_write_never_overwrites_handwritten_file`: sama slug, `alkupera: kasin` → `CorpusError`, tiedosto ennallaan.
-- [ ] **Step 2:** `uv run pytest tests/corpus/test_properties.py -v` → FAIL.
-- [ ] **Step 3: Toteuta `properties.py`.** Oma `random.Random(f"{seed}:{company.slug}")` yritystä kohti, jottei yhden yrityksen muutos vaikuta muihin.
-- [ ] **Step 4: Kirjoita kolme `yritys.yaml`-tiedostoa ja 12 kohdetta käsin,** aja `make corpus-properties`.
-- [ ] **Step 5: Kirjoita `test_committed_corpus.py`**
+- [x] **Step 2:** `uv run pytest tests/corpus/test_properties.py -v` → FAIL.
+- [x] **Step 3: Toteuta `properties.py`.** Oma `random.Random(f"{seed}:{company.slug}")` yritystä kohti, jottei yhden yrityksen muutos vaikuta muihin.
+- [x] **Step 4: Kirjoita kolme `yritys.yaml`-tiedostoa ja 12 kohdetta käsin,** aja `make corpus-properties`.
+- [x] **Step 5: Kirjoita `test_committed_corpus.py`**
   - `test_three_companies_with_twenty_properties_each`.
   - `test_generated_properties_match_the_generator`: `generate_properties(..., SEED, 16, ...)` == repossa olevat `generoitu`-kohteet.
   - `test_handwritten_cases_exist`: joka yrityksellä yksi kohde ilman poikkeuksia ja yksi, jolla niitä on vähintään 8.
@@ -265,7 +265,7 @@ listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat 
   - `test_owner_question_topics_are_answerable_for_every_property`: `resolve_rules` antaa jokaiselle kohteelle kaikki omistajan listan aiheet.
   - `test_yes_and_no_answers_both_occur`: jokaisen omistajan listan bool-kentän molemmat arvot esiintyvät aineistossa.
 - [ ] **Step 6:** `make check` → läpi. Omistaja silmäilee yritystiedostot ja muutaman kohteen.
-- [ ] **Step 7: Commit** `feat: kolme yritystä ja 60 kohdetta`
+- [x] **Step 7: Commit** `feat: kolme yritystä ja 60 kohdetta`
 
 ### Tehtävä 4: Faktat ja tekstin tarkistus
 

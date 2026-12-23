@@ -1,0 +1,26 @@
+nimi: Kurkiniemi
+alkupera: generoitu
+osoite: Kalastajantie 3, Hopeajärvi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Valoisa mökki, jonka terassilta näkee järvelle.
+saannot:
+  lemmikit:
+    sallittu: false
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 110
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - imurointi
+  jatteet:
+    paikka: piha
+  pysakointi:
+    paikkoja: 0
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 12

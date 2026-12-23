@@ -1,0 +1,26 @@
+nimi: Mäntylä
+alkupera: generoitu
+osoite: Saunapolku 22, Hopeajärvi
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Perinteinen mökki suuren pihan keskellä.
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: true
+    takaraja_klo: "21:00"
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "15:00"
+    aikainen_maksu_eur: 25
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: keittion_poyta
+  sauna:
+    tyyppi: ei
+  hiljaisuus:
+    alkaa: "22:00"
+    paattyy: "08:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 14
+    myohainen_veloitus_prosentti: 30

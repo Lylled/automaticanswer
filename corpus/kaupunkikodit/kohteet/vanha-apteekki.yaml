@@ -1,0 +1,26 @@
+nimi: Vanha Apteekki
+alkupera: generoitu
+osoite: Satamakatu 2, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 0
+kuvaus: Valoisa asunto vilkkaan kadun varrella.
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: false
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "12:00"
+    aikainen_maksu_eur: 25
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 15
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 5
+  televisio:
+    tyyppi: tavallinen

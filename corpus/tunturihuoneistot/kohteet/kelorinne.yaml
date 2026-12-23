@@ -1,0 +1,14 @@
+# Lähes sama nimi kuin Keloranteella, mutta lemmikit ovat täällä sallittuja.
+nimi: Kelorinne
+alkupera: kasin
+osoite: Kelotie 5, Lumotunturi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Kelohirsinen huoneisto rinteen vieressä.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 20
+    enintaan: 2
+  jatteet:
+    paikka: jatekatos

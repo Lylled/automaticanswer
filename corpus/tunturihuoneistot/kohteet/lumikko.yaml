@@ -1,0 +1,14 @@
+nimi: Lumikko
+alkupera: generoitu
+osoite: Rinnetie 59, Lumotunturi
+vieraita_enintaan: 7
+makuuhuoneita: 3
+kuvaus: Huoneisto rinteen juurella, hissille pääsee kävellen.
+saannot:
+  lisavieraat:
+    sallittu: false
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: false
+  pysakointi:
+    paikkoja: 0

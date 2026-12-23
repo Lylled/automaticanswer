@@ -1,0 +1,17 @@
+nimi: Tunturikoivu
+alkupera: generoitu
+osoite: Kelokuja 55, Lumotunturi
+vieraita_enintaan: 6
+makuuhuoneita: 3
+kuvaus: Tilava huoneisto, jonka ikkunoista näkee tunturille.
+saannot:
+  saapuminen:
+    alkaen: "14:00"
+    takaraja: true
+    takaraja_klo: "20:00"
+    aikainen_mahdollinen: false
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  televisio:
+    tyyppi: tavallinen

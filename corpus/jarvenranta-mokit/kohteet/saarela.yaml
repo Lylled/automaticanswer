@@ -1,0 +1,27 @@
+nimi: Saarela
+alkupera: generoitu
+osoite: Lahdentie 19, Hopeajärvi
+vieraita_enintaan: 5
+makuuhuoneita: 2
+kuvaus: Hirsimökki aivan veden äärellä.
+saannot:
+  lisavieraat:
+    sallittu: true
+    enintaan: 3
+    maksu_eur_hlo_yo: 10
+  jatteet:
+    paikka: piha
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 5
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "06:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 7
+    myohainen_veloitus_prosentti: 50
+  televisio:
+    tyyppi: alytelevisio
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 15

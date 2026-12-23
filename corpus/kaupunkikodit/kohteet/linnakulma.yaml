@@ -1,0 +1,21 @@
+nimi: Linnakulma
+alkupera: generoitu
+osoite: Asemakatu 10, Uusisatama
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Hiljainen asunto sisäpihan puolella.
+saannot:
+  lisavieraat:
+    sallittu: true
+    enintaan: 3
+    maksu_eur_hlo_yo: 25
+  vuoteet:
+    erotettavissa: false
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 30
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: false

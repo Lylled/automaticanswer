@@ -1,0 +1,14 @@
+nimi: Rinnetupa
+alkupera: generoitu
+osoite: Tunturintie 58, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Tunnelmallinen huoneisto latuverkoston varrella.
+saannot:
+  jatteet:
+    paikka: jatekatos
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true

@@ -1,0 +1,14 @@
+# Lähes sama nimi kuin Haapalahdella, mutta lemmikit ovat täällä sallittuja.
+nimi: Haapala
+alkupera: kasin
+osoite: Haapatie 4, Hopeajärvi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Hirsimökki haavikon katveessa, omalla rannalla.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 25
+    enintaan: 1
+  jatteet:
+    paikka: piha

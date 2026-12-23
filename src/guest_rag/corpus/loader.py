@@ -68,6 +68,11 @@ def _load_file[M: CorpusModel](path: Path, slug: str, model: type[M]) -> M:
         raise CorpusError("\n".join(problems)) from e
 
 
+def load_property(path: Path) -> Property:
+    """Load one property file. Raises CorpusError."""
+    return _load_file(path, path.stem, Property)
+
+
 def _name_problems(where: Path, names: Iterable[str]) -> list[str]:
     seen: set[str] = set()
     problems = []
@@ -93,7 +98,7 @@ def load_company(directory: Path) -> CompanyCorpus:
     properties: list[Property] = []
     for path in sorted((directory / "kohteet").glob("*.yaml")):
         try:
-            properties.append(_load_file(path, path.stem, Property))
+            properties.append(load_property(path))
         except CorpusError as e:
             problems.append(str(e))
     problems += _name_problems(directory, (p.name for p in properties))

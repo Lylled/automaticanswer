@@ -1,0 +1,12 @@
+# Lähes sama nimi kuin Haapalalla, mutta lemmikit ovat täällä kiellettyjä.
+nimi: Haapalahti
+alkupera: kasin
+osoite: Haapatie 14, Hopeajärvi
+vieraita_enintaan: 6
+makuuhuoneita: 2
+kuvaus: Hirsimökki haavikon reunassa, omalla rannalla.
+saannot:
+  lemmikit:
+    sallittu: false
+  jatteet:
+    paikka: piha

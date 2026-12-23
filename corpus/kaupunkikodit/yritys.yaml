@@ -1,0 +1,60 @@
+nimi: Uudensataman Kaupunkikodit
+tyyppi: kaupunkiasunnot
+kuvaus: Kalustettuja asuntoja lyhytvuokraukseen Uudensataman keskustassa.
+tyyli: Lyhyt ja asiallinen. Kerrotaan vain olennainen, ei mainospuhetta.
+yhteystiedot:
+  puhelin: "000 222 3344"
+  sahkoposti: asiakaspalvelu@kaupunkikodit.example
+saannot:
+  saapuminen:
+    alkaen: "15:00"
+    takaraja: false
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "12:00"
+    aikainen_maksu_eur: 30
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "13:00"
+    myohainen_maksu_eur: 30
+  avaimet:
+    tapa: koodilukko
+  lemmikit:
+    sallittu: false
+  lisavieraat:
+    sallittu: false
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: false
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat: [astiat, roskat]
+  jatteet:
+    paikka: piha
+  pysakointi:
+    paikkoja: 0
+  sauna:
+    tyyppi: ei
+  hiljaisuus:
+    alkaa: "22:00"
+    paattyy: "06:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 7
+    myohainen_veloitus_prosentti: 100
+  internet:
+    saatavilla: true
+    nopeus_mbit: 200
+    maksu_eur_vrk: 0
+    salasana_loytyy: viesti
+  televisio:
+    tyyppi: alytelevisio
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true

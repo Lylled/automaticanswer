@@ -1,0 +1,27 @@
+nimi: Tykkylumi
+alkupera: generoitu
+osoite: Rinnetie 49, Lumotunturi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Nykyaikainen huoneisto lähellä hiihtokeskuksen palveluita.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: false
+    aikainen_mahdollinen: false
+  avaimet:
+    tapa: koodilukko
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  peruutus:
+    maksuton_viimeistaan_vrk: 3
+    myohainen_veloitus_prosentti: 100
+  internet:
+    saatavilla: true
+    nopeus_mbit: 10
+    maksu_eur_vrk: 0
+    salasana_loytyy: opaskansio
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: false

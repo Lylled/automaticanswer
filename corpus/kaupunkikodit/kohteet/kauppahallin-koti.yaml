@@ -1,0 +1,34 @@
+nimi: Kauppahallin koti
+alkupera: generoitu
+osoite: Torikatu 54, Uusisatama
+vieraita_enintaan: 2
+makuuhuoneita: 1
+kuvaus: Remontoitu asunto vanhassa kivitalossa.
+saannot:
+  lahto:
+    viimeistaan: "12:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "13:00"
+    myohainen_maksu_eur: 30
+  lisavieraat:
+    sallittu: true
+    enintaan: 3
+    maksu_eur_hlo_yo: 30
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: false
+  loppusiivous:
+    tapa: itse
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - lakanat
+    - imurointi
+  peruutus:
+    maksuton_viimeistaan_vrk: 7
+    myohainen_veloitus_prosentti: 30
+  internet:
+    saatavilla: true
+    nopeus_mbit: 200
+    maksu_eur_vrk: 3
+    salasana_loytyy: viesti

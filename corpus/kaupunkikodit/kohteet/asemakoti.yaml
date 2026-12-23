@@ -1,0 +1,26 @@
+nimi: Asemakoti
+alkupera: generoitu
+osoite: Tehtaankatu 38, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Remontoitu asunto vanhassa kivitalossa.
+saannot:
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 15
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 15
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "07:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 100
+  televisio:
+    tyyppi: tavallinen

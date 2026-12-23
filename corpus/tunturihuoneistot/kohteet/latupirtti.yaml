@@ -1,0 +1,27 @@
+nimi: Latupirtti
+alkupera: generoitu
+osoite: Hissitie 32, Lumotunturi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Nykyaikainen huoneisto lähellä hiihtokeskuksen palveluita.
+saannot:
+  avaimet:
+    tapa: koodilukko
+  lisavieraat:
+    sallittu: false
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat:
+    - astiat
+    - roskat
+  hiljaisuus:
+    alkaa: "21:00"
+    paattyy: "08:00"
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true

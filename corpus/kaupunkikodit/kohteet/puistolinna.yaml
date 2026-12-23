@@ -1,0 +1,13 @@
+# Lähes sama nimi kuin Puistolalla, mutta lemmikit ovat täällä kiellettyjä. Kielto on sama kuin
+# yrityksellä, mutta se on kirjattu myös kohteelle, jotta molempien teksti kertoo lemmikeistä.
+nimi: Puistolinna
+alkupera: kasin
+osoite: Puistokatu 18, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Asunto puiston reunassa, rauhallisen kadun varrella.
+saannot:
+  lemmikit:
+    sallittu: false
+  jatteet:
+    paikka: kellari

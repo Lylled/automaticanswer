@@ -1,0 +1,16 @@
+nimi: Naali
+alkupera: generoitu
+osoite: Rinnetie 38, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Tunnelmallinen huoneisto latuverkoston varrella.
+saannot:
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  peruutus:
+    maksuton_viimeistaan_vrk: 14
+    myohainen_veloitus_prosentti: 50
+  suksisailytys:
+    saatavilla: true
+    maksu_eur_vrk: 3

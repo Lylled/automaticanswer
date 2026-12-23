@@ -1,0 +1,14 @@
+# Lähes sama nimi kuin Puistolinnalla, mutta lemmikit ovat täällä sallittuja.
+nimi: Puistola
+alkupera: kasin
+osoite: Puistokatu 8, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Asunto puiston laidalla, rauhallisen kadun varrella.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 12
+    enintaan: 1
+  jatteet:
+    paikka: kellari

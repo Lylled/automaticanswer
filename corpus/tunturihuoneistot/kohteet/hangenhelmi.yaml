@@ -1,0 +1,24 @@
+nimi: Hangenhelmi
+alkupera: generoitu
+osoite: Porokuja 36, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Kelohirsinen huoneisto rauhallisen kujan päässä.
+saannot:
+  avaimet:
+    tapa: vastaanotto
+    nouto: vastaanotto
+    palautus: postiluukku
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: false
+  sauna:
+    tyyppi: ei
+  hiljaisuus:
+    alkaa: "21:00"
+    paattyy: "08:00"
+  internet:
+    saatavilla: true
+    nopeus_mbit: 25
+    maksu_eur_vrk: 3
+    salasana_loytyy: opaskansio

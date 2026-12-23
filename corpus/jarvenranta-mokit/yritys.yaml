@@ -1,0 +1,79 @@
+nimi: Järvenrannan Mökit
+tyyppi: mokit
+kuvaus: Perheyritys, joka vuokraa mökkejä Hopeajärven rannoilla.
+tyyli: >-
+  Lämmin ja puhutteleva, kuin isäntäväki kertoisi mökistä vieraalle. Vierasta sinutellaan.
+yhteystiedot:
+  puhelin: "000 111 2233"
+  sahkoposti: info@jarvenrannan-mokit.example
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: true
+    takaraja_klo: "22:00"
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "13:00"
+    aikainen_maksu_eur: 20
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "14:00"
+    myohainen_maksu_eur: 25
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: avainboksi
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 15
+    enintaan: 2
+  lisavieraat:
+    sallittu: true
+    enintaan: 2
+    maksu_eur_hlo_yo: 20
+  lapset:
+    vauvansanky: true
+    syottotuoli: true
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: false
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 18
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 90
+    lahtotehtavat: [astiat, roskat, imurointi]
+  jatteet:
+    paikka: jatekatos
+  pysakointi:
+    paikkoja: 2
+    varattava_etukateen: false
+    maksu_eur_vrk: 0
+    sahkoauton_lataus: false
+  sauna:
+    tyyppi: oma
+    maksu_eur_kerta: 0
+  hiljaisuus:
+    alkaa: "22:00"
+    paattyy: "07:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 50
+  internet:
+    saatavilla: true
+    nopeus_mbit: 50
+    maksu_eur_vrk: 0
+    salasana_loytyy: opaskansio
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: false
+  polttopuut:
+    sisaltyy: true
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 0

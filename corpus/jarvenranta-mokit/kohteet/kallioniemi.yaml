@@ -1,0 +1,20 @@
+nimi: Kallioniemi
+alkupera: generoitu
+osoite: Saunapolku 38, Hopeajärvi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Valoisa mökki, jonka terassilta näkee järvelle.
+saannot:
+  lemmikit:
+    sallittu: false
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  vuoteet:
+    erotettavissa: false
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "06:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 7
+    myohainen_veloitus_prosentti: 30

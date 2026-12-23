@@ -1,0 +1,31 @@
+nimi: Honkaranta
+alkupera: generoitu
+osoite: Niementie 5, Hopeajärvi
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Uudehko mökki loivalla rantatontilla.
+saannot:
+  lahto:
+    viimeistaan: "12:00"
+    myohainen_mahdollinen: false
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 15
+    enintaan: 1
+  lisavieraat:
+    sallittu: true
+    enintaan: 1
+    maksu_eur_hlo_yo: 20
+  pysakointi:
+    paikkoja: 3
+    varattava_etukateen: false
+    maksu_eur_vrk: 0
+    sahkoauton_lataus: false
+  sauna:
+    tyyppi: ei
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 10
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 10

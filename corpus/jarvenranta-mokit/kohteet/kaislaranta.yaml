@@ -1,0 +1,32 @@
+nimi: Kaislaranta
+alkupera: generoitu
+osoite: Niementie 7, Hopeajärvi
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Valoisa mökki, jonka terassilta näkee järvelle.
+saannot:
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 20
+    enintaan: 1
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 10
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat:
+    - astiat
+    - roskat
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: false
+    maksu_eur_vrk: 8
+    sahkoauton_lataus: true
+  hiljaisuus:
+    alkaa: "21:00"
+    paattyy: "07:00"
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 12

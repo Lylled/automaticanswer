@@ -1,0 +1,31 @@
+nimi: Yliopistokoti
+alkupera: generoitu
+osoite: Satamakatu 56, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Käytännöllinen asunto hyvien kulkuyhteyksien varrella.
+saannot:
+  lapset:
+    vauvansanky: true
+    syottotuoli: true
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 120
+    lahtotehtavat:
+    - astiat
+    - roskat
+    - lakanat
+    - imurointi
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: false
+    maksu_eur_vrk: 15
+    sahkoauton_lataus: false
+  sauna:
+    tyyppi: oma
+    maksu_eur_kerta: 0
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 30
+  televisio:
+    tyyppi: tavallinen

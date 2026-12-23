@@ -1,0 +1,30 @@
+nimi: Jääkide
+alkupera: generoitu
+osoite: Porokuja 12, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Kelohirsinen huoneisto rauhallisen kujan päässä.
+saannot:
+  saapuminen:
+    alkaen: "16:00"
+    takaraja: true
+    takaraja_klo: "22:00"
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "15:00"
+    aikainen_maksu_eur: 10
+  avaimet:
+    tapa: koodilukko
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat:
+    - astiat
+    - roskat
+  peruutus:
+    maksuton_viimeistaan_vrk: 30
+    myohainen_veloitus_prosentti: 50
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true

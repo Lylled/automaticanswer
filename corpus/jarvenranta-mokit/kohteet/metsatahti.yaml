@@ -1,0 +1,18 @@
+nimi: Metsätähti
+alkupera: generoitu
+osoite: Mökkitie 41, Hopeajärvi
+vieraita_enintaan: 2
+makuuhuoneita: 1
+kuvaus: Hirsimökki aivan veden äärellä.
+saannot:
+  lahto:
+    viimeistaan: "10:00"
+    myohainen_mahdollinen: false
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 12
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 10

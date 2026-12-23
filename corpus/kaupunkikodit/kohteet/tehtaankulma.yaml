@@ -1,0 +1,31 @@
+nimi: Tehtaankulma
+alkupera: generoitu
+osoite: Torikatu 28, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Valoisa asunto vilkkaan kadun varrella.
+saannot:
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "14:00"
+    myohainen_maksu_eur: 25
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 0
+    enintaan: 1
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: true
+    maksu_eur_hlo: 18
+  jatteet:
+    paikka: jatekatos
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: true
+    maksu_eur_vrk: 5
+    sahkoauton_lataus: false
+  peruutus:
+    maksuton_viimeistaan_vrk: 3
+    myohainen_veloitus_prosentti: 50

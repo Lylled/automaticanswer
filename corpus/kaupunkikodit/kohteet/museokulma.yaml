@@ -1,0 +1,23 @@
+nimi: Museokulma
+alkupera: generoitu
+osoite: Jokikatu 7, Uusisatama
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Käytännöllinen asunto hyvien kulkuyhteyksien varrella.
+saannot:
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: false
+  pysakointi:
+    paikkoja: 3
+    varattava_etukateen: true
+    maksu_eur_vrk: 0
+    sahkoauton_lataus: true
+  hiljaisuus:
+    alkaa: "22:00"
+    paattyy: "08:00"
+  televisio:
+    tyyppi: tavallinen
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: true

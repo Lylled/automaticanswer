@@ -1,0 +1,28 @@
+nimi: Lumpeenkukka
+alkupera: generoitu
+osoite: Kalastajantie 24, Hopeajärvi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Rauhallinen mökki metsän reunassa.
+saannot:
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  vuoteet:
+    erotettavissa: false
+  pysakointi:
+    paikkoja: 2
+    varattava_etukateen: false
+    maksu_eur_vrk: 8
+    sahkoauton_lataus: false
+  hiljaisuus:
+    alkaa: "22:00"
+    paattyy: "08:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 21
+    myohainen_veloitus_prosentti: 80
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true
+  vene:
+    kaytettavissa: false

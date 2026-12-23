@@ -1,0 +1,26 @@
+nimi: Torikulma
+alkupera: generoitu
+osoite: Satamakatu 50, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Hiljainen asunto sisäpihan puolella.
+saannot:
+  saapuminen:
+    alkaen: "14:00"
+    takaraja: false
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "12:00"
+    aikainen_maksu_eur: 15
+  lisavieraat:
+    sallittu: true
+    enintaan: 2
+    maksu_eur_hlo_yo: 25
+  lapset:
+    vauvansanky: false
+    syottotuoli: false
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 10
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: false

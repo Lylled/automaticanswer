@@ -1,0 +1,25 @@
+nimi: Joutsenlahti
+alkupera: generoitu
+osoite: Kalastajantie 45, Hopeajärvi
+vieraita_enintaan: 10
+makuuhuoneita: 4
+kuvaus: Valoisa mökki, jonka terassilta näkee järvelle.
+saannot:
+  lahto:
+    viimeistaan: "12:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "14:00"
+    myohainen_maksu_eur: 0
+  avaimet:
+    tapa: koodilukko
+  vuoteet:
+    erotettavissa: false
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat:
+    - astiat
+  sauna:
+    tyyppi: ei
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 20

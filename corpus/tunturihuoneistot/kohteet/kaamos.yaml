@@ -1,0 +1,21 @@
+nimi: Kaamos
+alkupera: generoitu
+osoite: Kelokuja 47, Lumotunturi
+vieraita_enintaan: 7
+makuuhuoneita: 3
+kuvaus: Nykyaikainen huoneisto lähellä hiihtokeskuksen palveluita.
+saannot:
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  sauna:
+    tyyppi: oma
+    maksu_eur_kerta: 0
+  peruutus:
+    maksuton_viimeistaan_vrk: 3
+    myohainen_veloitus_prosentti: 50
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: false
+  suksisailytys:
+    saatavilla: false

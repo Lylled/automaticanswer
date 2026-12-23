@@ -1,0 +1,15 @@
+nimi: Pihlajapiha
+alkupera: generoitu
+osoite: Rantatie 6, Hopeajärvi
+vieraita_enintaan: 5
+makuuhuoneita: 2
+kuvaus: Rauhallinen mökki metsän reunassa.
+saannot:
+  lapset:
+    vauvansanky: true
+    syottotuoli: false
+  pysakointi:
+    paikkoja: 0
+  vene:
+    kaytettavissa: true
+    maksu_eur_vrk: 10

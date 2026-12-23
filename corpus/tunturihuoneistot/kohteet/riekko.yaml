@@ -1,0 +1,17 @@
+nimi: Riekko
+alkupera: generoitu
+osoite: Tunturintie 28, Lumotunturi
+vieraita_enintaan: 4
+makuuhuoneita: 1
+kuvaus: Tunnelmallinen huoneisto latuverkoston varrella.
+saannot:
+  avaimet:
+    tapa: koodilukko
+  lisavieraat:
+    sallittu: false
+  lapset:
+    vauvansanky: false
+    syottotuoli: true
+  varusteet:
+    silitysrauta: true
+    hiustenkuivaaja: true

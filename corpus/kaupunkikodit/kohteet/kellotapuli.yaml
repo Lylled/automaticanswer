@@ -1,0 +1,17 @@
+nimi: Kellotapuli
+alkupera: generoitu
+osoite: Asemakatu 45, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Käytännöllinen asunto hyvien kulkuyhteyksien varrella.
+saannot:
+  liinavaatteet:
+    lakanat_sisaltyy: false
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 10
+  peruutus:
+    maksuton_viimeistaan_vrk: 14
+    myohainen_veloitus_prosentti: 30
+  televisio:
+    tyyppi: ei

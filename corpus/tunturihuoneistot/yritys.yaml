@@ -1,0 +1,73 @@
+nimi: Lumotunturin Huoneistot
+tyyppi: hiihtokeskus
+kuvaus: Lomahuoneistoja Lumotunturin hiihtokeskuksessa rinteiden ja latujen tuntumassa.
+tyyli: >-
+  Esitemäinen ja muita pidempi. Tunturin tunnelmaa kuvaillaan elävästi, mutta säännöt sanotaan
+  selvästi.
+yhteystiedot:
+  puhelin: "000 333 4455"
+  sahkoposti: vastaanotto@lumotunturi.example
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: true
+    takaraja_klo: "21:00"
+    aikainen_mahdollinen: false
+  lahto:
+    viimeistaan: "10:00"
+    myohainen_mahdollinen: false
+  avaimet:
+    tapa: vastaanotto
+    nouto: vastaanotto
+    palautus: vastaanotto
+  lemmikit:
+    sallittu: true
+    maksu_eur_yo: 10
+    enintaan: 1
+  lisavieraat:
+    sallittu: true
+    enintaan: 1
+    maksu_eur_hlo_yo: 25
+  lapset:
+    vauvansanky: true
+    syottotuoli: true
+  vuoteet:
+    erotettavissa: false
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: false
+    hajusteeton_pesu: false
+    maksu_eur_hlo: 8
+  loppusiivous:
+    tapa: itse_tai_maksu
+    maksu_eur: 70
+    lahtotehtavat: [astiat, roskat, lakanat]
+  jatteet:
+    paikka: parkkipaikka
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: false
+    maksu_eur_vrk: 0
+    sahkoauton_lataus: true
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 10
+  hiljaisuus:
+    alkaa: "23:00"
+    paattyy: "07:00"
+  peruutus:
+    maksuton_viimeistaan_vrk: 21
+    myohainen_veloitus_prosentti: 80
+  internet:
+    saatavilla: true
+    nopeus_mbit: 100
+    maksu_eur_vrk: 0
+    salasana_loytyy: reitittimen_tarra
+  televisio:
+    tyyppi: alytelevisio
+  varusteet:
+    silitysrauta: false
+    hiustenkuivaaja: true
+  suksisailytys:
+    saatavilla: true
+    maksu_eur_vrk: 0

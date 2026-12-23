@@ -14,7 +14,14 @@ from datetime import time
 from enum import StrEnum
 from typing import Annotated, Any, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    PlainSerializer,
+    model_validator,
+)
 
 _CLOCK_TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 
@@ -32,7 +39,12 @@ def _parse_clock_time(value: object) -> time:
     return time.fromisoformat(value)
 
 
-ClockTime = Annotated[time, BeforeValidator(_parse_clock_time)]
+ClockTime = Annotated[
+    time,
+    BeforeValidator(_parse_clock_time),
+    # Written back in the same form as it is read; the default would be "22:00:00".
+    PlainSerializer(lambda value: value.strftime("%H:%M"), return_type=str, when_used="json"),
+]
 Price = Annotated[int, Field(ge=0, le=999)]  # whole euros
 SmallCount = Annotated[int, Field(ge=1, le=9)]
 Text = Annotated[str, Field(min_length=1)]

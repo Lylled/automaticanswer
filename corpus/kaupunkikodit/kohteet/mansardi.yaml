@@ -1,0 +1,16 @@
+nimi: Mansardi
+alkupera: generoitu
+osoite: Tehtaankatu 24, Uusisatama
+vieraita_enintaan: 3
+makuuhuoneita: 1
+kuvaus: Valoisa asunto vilkkaan kadun varrella.
+saannot:
+  lapset:
+    vauvansanky: true
+    syottotuoli: true
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 15
+  peruutus:
+    maksuton_viimeistaan_vrk: 3
+    myohainen_veloitus_prosentti: 50

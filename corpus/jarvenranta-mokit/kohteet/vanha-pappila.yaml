@@ -1,0 +1,45 @@
+# Monta poikkeusta yrityksen sääntöihin.
+nimi: Vanha Pappila
+alkupera: kasin
+osoite: Pappilantie 1, Hopeajärvi
+vieraita_enintaan: 12
+makuuhuoneita: 5
+kuvaus: Vanha pappila suuressa puutarhassa, sopii sukujuhliin ja isoille seurueille.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: true
+    takaraja_klo: "20:00"
+    aikainen_mahdollinen: false
+  lahto:
+    viimeistaan: "12:00"
+    myohainen_mahdollinen: false
+  avaimet:
+    tapa: avainboksi
+    nouto: avainboksi
+    palautus: keittion_poyta
+  lemmikit:
+    sallittu: false
+  lisavieraat:
+    sallittu: true
+    enintaan: 4
+    maksu_eur_hlo_yo: 35
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: false
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat: [astiat]
+  pysakointi:
+    paikkoja: 6
+    varattava_etukateen: false
+    maksu_eur_vrk: 0
+    sahkoauton_lataus: true
+  peruutus:
+    maksuton_viimeistaan_vrk: 60
+    myohainen_veloitus_prosentti: 80
+  internet:
+    saatavilla: false
+  televisio:
+    tyyppi: ei

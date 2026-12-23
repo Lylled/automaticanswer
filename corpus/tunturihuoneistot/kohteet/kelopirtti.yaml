@@ -1,0 +1,27 @@
+nimi: Kelopirtti
+alkupera: generoitu
+osoite: Kelokuja 43, Lumotunturi
+vieraita_enintaan: 8
+makuuhuoneita: 3
+kuvaus: Tilava huoneisto, jonka ikkunoista näkee tunturille.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: true
+    takaraja_klo: "23:00"
+    aikainen_mahdollinen: false
+  lahto:
+    viimeistaan: "12:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "14:00"
+    myohainen_maksu_eur: 0
+  pysakointi:
+    paikkoja: 1
+    varattava_etukateen: true
+    maksu_eur_vrk: 15
+    sahkoauton_lataus: true
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 15
+  internet:
+    saatavilla: false

@@ -1,0 +1,32 @@
+nimi: Kuusela
+alkupera: generoitu
+osoite: Lahdentie 53, Hopeajärvi
+vieraita_enintaan: 4
+makuuhuoneita: 2
+kuvaus: Perinteinen mökki suuren pihan keskellä.
+saannot:
+  saapuminen:
+    alkaen: "17:00"
+    takaraja: true
+    takaraja_klo: "20:00"
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "14:00"
+    aikainen_maksu_eur: 25
+  avaimet:
+    tapa: koodilukko
+  vuoteet:
+    erotettavissa: false
+  pysakointi:
+    paikkoja: 3
+    varattava_etukateen: false
+    maksu_eur_vrk: 15
+    sahkoauton_lataus: true
+  sauna:
+    tyyppi: yhteinen
+    maksu_eur_kerta: 15
+  peruutus:
+    maksuton_viimeistaan_vrk: 21
+    myohainen_veloitus_prosentti: 80
+  polttopuut:
+    sisaltyy: false
+    maksu_eur_sakki: 6

@@ -1,0 +1,51 @@
+# Monta poikkeusta yrityksen sääntöihin.
+nimi: Latvahuippu
+alkupera: kasin
+osoite: Huipputie 2, Lumotunturi
+vieraita_enintaan: 10
+makuuhuoneita: 4
+kuvaus: Hiihtokeskuksen ylin huoneisto, josta avautuu näkymä koko tunturiin.
+saannot:
+  saapuminen:
+    alkaen: "15:00"
+    takaraja: false
+    aikainen_mahdollinen: true
+    aikainen_aikaisintaan: "12:00"
+    aikainen_maksu_eur: 40
+  lahto:
+    viimeistaan: "11:00"
+    myohainen_mahdollinen: true
+    myohainen_viimeistaan: "14:00"
+    myohainen_maksu_eur: 40
+  avaimet:
+    tapa: koodilukko
+  lemmikit:
+    sallittu: false
+  lisavieraat:
+    sallittu: false
+  vuoteet:
+    erotettavissa: true
+    pyydettava_etukateen: true
+  liinavaatteet:
+    lakanat_sisaltyy: true
+    pyyhkeet_sisaltyy: true
+    hajusteeton_pesu: true
+  loppusiivous:
+    tapa: sisaltyy
+    lahtotehtavat: [astiat, roskat]
+  pysakointi:
+    paikkoja: 3
+    varattava_etukateen: true
+    maksu_eur_vrk: 10
+    sahkoauton_lataus: true
+  sauna:
+    tyyppi: oma
+    maksu_eur_kerta: 0
+  internet:
+    saatavilla: true
+    nopeus_mbit: 300
+    maksu_eur_vrk: 0
+    salasana_loytyy: opaskansio
+  suksisailytys:
+    saatavilla: true
+    maksu_eur_vrk: 5
