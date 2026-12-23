@@ -23,16 +23,16 @@ trainee-hakuihin, ei tuote. Sen pitää osoittaa kaksi asiaa:
 Tärkein laatukriteeri: omistajan pitää pystyä perustelemaan haastattelussa jokainen
 osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 
-## 2. Nykytila (päivitetty 2026-12-17)
+## 2. Nykytila (päivitetty 2026-12-23)
 
 | Asia | Tila |
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
-| Vaihe 1 (runko) | Valmis haarassa `claude/focused-tesla-jzy6yc` (suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`), odottaa PR:ää mainiin. RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
+| Vaihe 1 (runko) | Valmis ja yhdistetty mainiin 2026-12-17 (Lylled/automaticanswer#5, suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`). RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
 | Seuraavaksi | Vaiheen 2 (aineisto) toteutussuunnitelma skillillä superpowers:writing-plans. |
 | Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant), `migrations/` 001–003, `tests/`. |
 | Testit ja CI | 44 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
-| Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Branch protection mainille puuttuu. |
+| Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Mainin suojaussääntö vaatii PR:n, mutta ei vielä läpäistyä CI:tä: pakollisten tarkistusten lista on tyhjä. `.gitignore` ohittaa kansion `data/`, mikä pitää ratkaista vaiheessa 2 ennen aineiston tallentamista. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan
 Clauden tekemää. Uusi koodi rakennetaan pienin askelin niin, että omistaja ymmärtää
