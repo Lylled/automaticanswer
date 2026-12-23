@@ -22,6 +22,7 @@ lukua.
 - **Tietomalli:** tyypitetyt aiheet Pydantic-malleina, ei vapaita avain-arvo-faktoja.
 - **Yhdistäminen:** kohteen sääntö korvaa yrityksen saman aiheen säännön kokonaan, ei kenttä kerrallaan.
 - **Kohdedata:** skripti kiinteällä siemenluvulla ja lisäksi käsin kirjoitetut vaikeat tapaukset.
+- **Pakolliset aiheet:** omistajan lista vieraiden kysymyksistä, ks. "Kysymykset, jotka aineiston pitää kattaa".
 - **Avoinna, päätetään tehtävässä 6 koe-erän jälkeen:** kirjoittaako tekstit Haiku 5.5 vai Sonnet 5.5.
 
 ## Toteuttajan pienet päätökset
@@ -35,6 +36,26 @@ lukua.
 - Ovikoodeja ja wifi-salasanoja ei tule aineistoon lainkaan. Skeema hylkää ne. Vaiheessa 3
   ne luodaan omaan tauluunsa tietokantaan ladattaessa.
 - Aineisto ladataan tietokantaan vasta vaiheessa 3. Tämä vaihe ei muuta skeemaa.
+
+## Kysymykset, jotka aineiston pitää kattaa
+
+Omistajan lista (2026-12-23). Vaiheen 3 testikysymykset johdetaan samoista kentistä.
+
+| Vieraan kysymys | Aihe ja kentät |
+|---|---|
+| Saako lemmikin tuoda, mitä se maksaa? | `lemmikit` |
+| Milloin sisään ja ulos? | `saapuminen.alkaen`, `lahto.viimeistaan` |
+| Voiko tulla aikaisemmin, kuinka paljon ja mihin hintaan? | `saapuminen.aikainen_*` |
+| Voiko olla pidempään, kuinka pitkään ja mihin hintaan? | `lahto.myohainen_*` |
+| Kuinka myöhään saa kirjautua sisään? | `saapuminen.takaraja`, `saapuminen.takaraja_klo` |
+| Miten kirjaudutaan, mistä avain haetaan, minne se jätetään? | `avaimet` |
+| Onko parkkipaikkaa, mahtuuko useampi auto, pitääkö varata, maksaako, onko laturia? | `pysakointi` |
+| Voiko tulla ylimääräisiä henkilöitä, mitä se maksaa? | `lisavieraat` |
+| Löytyykö vauvansänky tai syöttötuoli? | `lapset` |
+| Missä ulkoroskikset ovat? | `jatteet` |
+| Pitääkö siivota itse, mitä pitää tehdä lähtiessä? | `loppusiivous` |
+| Löytyykö lakanat ja pyyhkeet? | `liinavaatteet` |
+| Saako erilliset sängyt? | `vuoteet` |
 
 ## Globaalit rajoitteet
 
@@ -102,13 +123,19 @@ Tiedostonimi ilman päätettä on yrityksen tai kohteen vakaa tunniste (`slug`, 
 
 | Topic (YAML-avain) | Malli | Kentät |
 |---|---|---|
-| `saapuminen` | `ArrivalRule` | `saapuminen_alkaen`, `lahto_viimeistaan`: kellonaika |
+| `saapuminen` | `ArrivalRule` | `alkaen`: kellonaika, `takaraja`: bool, `takaraja_klo`: kellonaika?, `aikainen_mahdollinen`: bool, `aikainen_aikaisintaan`: kellonaika?, `aikainen_maksu_eur`: hinta? |
+| `lahto` | `DepartureRule` | `viimeistaan`: kellonaika, `myohainen_mahdollinen`: bool, `myohainen_viimeistaan`: kellonaika?, `myohainen_maksu_eur`: hinta? |
+| `avaimet` | `KeysRule` | `tapa`: `koodilukko`/`avainboksi`/`vastaanotto`, `nouto`: paikka?, `palautus`: paikka? |
 | `lemmikit` | `PetsRule` | `sallittu`: bool, `maksu_eur_yo`: hinta?, `enintaan`: 1–9? |
-| `hiljaisuus` | `QuietHoursRule` | `alkaa`, `paattyy`: kellonaika |
-| `pysakointi` | `ParkingRule` | `paikkoja`: 0–9, `maksu_eur_vrk`: hinta?, `sahkoauton_lataus`: bool |
+| `lisavieraat` | `ExtraGuestsRule` | `sallittu`: bool, `enintaan`: 1–9?, `maksu_eur_hlo_yo`: hinta? |
+| `lapset` | `ChildrenRule` | `vauvansanky`: bool, `syottotuoli`: bool |
+| `vuoteet` | `BedsRule` | `erotettavissa`: bool, `pyydettava_etukateen`: bool? |
+| `liinavaatteet` | `LinenRule` | `lakanat_sisaltyy`: bool, `pyyhkeet_sisaltyy`: bool, `maksu_eur_hlo`: hinta? |
+| `loppusiivous` | `CleaningRule` | `tapa`: `sisaltyy`/`itse_tai_maksu`/`itse`, `maksu_eur`: hinta?, `lahtotehtavat`: lista arvoista `astiat`, `roskat`, `lakanat`, `imurointi` |
+| `jatteet` | `WasteRule` | `paikka`: `piha`/`jatekatos`/`parkkipaikka`/`kellari` |
+| `pysakointi` | `ParkingRule` | `paikkoja`: 0–9, `varattava_etukateen`: bool?, `maksu_eur_vrk`: hinta?, `sahkoauton_lataus`: bool? |
 | `sauna` | `SaunaRule` | `tyyppi`: `oma`/`yhteinen`/`ei`, `maksu_eur_kerta`: hinta? |
-| `loppusiivous` | `CleaningRule` | `sisaltyy`: bool, `maksu_eur`: hinta? |
-| `liinavaatteet` | `LinenRule` | `sisaltyy`: bool, `maksu_eur_hlo`: hinta? |
+| `hiljaisuus` | `QuietHoursRule` | `alkaa`, `paattyy`: kellonaika |
 | `peruutus` | `CancellationRule` | `maksuton_viimeistaan_vrk`: 1–90, `myohainen_veloitus_prosentti`: 1–100 |
 | `internet` | `InternetRule` | `saatavilla`: bool, `nopeus_mbit`: 1–999? |
 | `polttopuut` | `FirewoodRule` | `sisaltyy`: bool, `maksu_eur_sakki`: hinta? |
@@ -117,6 +144,14 @@ Tiedostonimi ilman päätettä on yrityksen tai kohteen vakaa tunniste (`slug`, 
 
 `?` = pakollinen, kun palvelu on tarjolla (ja `sisaltyy`-kentillä silloin, kun se ei sisälly),
 muuten kielletty. Hinta 0 tarkoittaa maksutonta, joten puuttuva hinta ei jää tulkinnanvaraiseksi.
+Avaimen paikka on `avainboksi`/`vastaanotto`/`keittion_poyta`/`postiluukku`, pakollinen aina
+paitsi `koodilukko`lla, jolloin se on kielletty. `loppusiivous.maksu_eur` on vain tavalla
+`itse_tai_maksu`, ja `liinavaatteet.maksu_eur_hlo` vain, kun lakanat tai pyyhkeet eivät sisälly.
+
+Aikaistus ja takaraja ovat samassa aiheessa saapumisajan kanssa (ja myöhennys lähdön kanssa),
+koska kohde korvaa aiheen kokonaan. Näin yrityksen aikaistus ei voi jäädä voimaan ristiriitaan
+kohteen oman saapumisajan kanssa. Malli vaatii: `aikainen_aikaisintaan` < `alkaen` <
+`takaraja_klo` ja `viimeistaan` < `myohainen_viimeistaan`.
 `Contact`: `puhelin` (`^000 \d{3} \d{4}$`), `sahkoposti` (pääte `.example`).
 
 - [ ] **Step 1: Kirjoita epäonnistuvat testit**
@@ -124,9 +159,14 @@ muuten kielletty. Hinta 0 tarkoittaa maksutonta, joten puuttuva hinta ei jää t
 `test_models.py`:
 - `test_allowed_pets_require_fee_and_limit`: `{"sallittu": True}` → `ValidationError`; `{"sallittu": True, "maksu_eur_yo": 0, "enintaan": 2}` kelpaa.
 - `test_forbidden_pets_reject_fee`: `{"sallittu": False, "maksu_eur_yo": 15}` → virhe.
-- `test_included_cleaning_rejects_fee_and_excluded_requires_it`.
-- `test_no_parking_spaces_rejects_fee`, `test_no_sauna_rejects_fee`.
-- `test_conditional_fields_of_other_topics` parametrisoituna: internet, polttopuut, vene, suksisäilytys, liinavaatteet; kelvollinen ja ristiriitainen arvo kustakin.
+- `test_cleaning_fee_only_when_guest_can_buy_it`: `sisaltyy` ja `itse` hylkäävät maksun, `itse_tai_maksu` vaatii sen.
+- `test_early_arrival_needs_time_and_fee`, `test_late_departure_needs_time_and_fee`: mahdollinen ilman aikaa tai hintaa → virhe; ei mahdollinen mutta hinta annettu → virhe.
+- `test_arrival_times_must_be_in_order`: aikaisintaan 17:00 ja alkaen 16:00, takaraja 15:00 ja alkaen 16:00 → virhe; vastaava lähdölle.
+- `test_arrival_deadline_requires_time_only_when_set`.
+- `test_code_lock_rejects_key_places_and_others_require_them`.
+- `test_linen_fee_required_when_sheets_or_towels_missing`.
+- `test_no_parking_spaces_rejects_details`, `test_no_sauna_rejects_fee`.
+- `test_conditional_fields_of_other_topics` parametrisoituna: internet, polttopuut, vene, suksisäilytys, lisävieraat, vuoteet; kelvollinen ja ristiriitainen arvo kustakin.
 - `test_clock_time_rejects_integer`: `{"alkaa": 1320, "paattyy": "07:00"}` → virheessä teksti `quote the time`.
 - `test_clock_time_rejects_invalid_text`: `"24:30"`, `"7:00"`, `"klo 22"`.
 - `test_price_rejects_float_text_and_out_of_range`: `15.5`, `"15"`, `-1`, `1000`.
@@ -180,9 +220,9 @@ muuten kielletty. Hinta 0 tarkoittaa maksutonta, joten puuttuva hinta ei jää t
 - Consumes: `load_company`, `load_corpus`, `Property`, `Rules`, `Origin`
 - Produces: `SEED = 20261223`; `generate_properties(company: Company, seed: int, count: int, taken_names: set[str]) -> list[Property]`; `write_properties(directory: Path, properties: list[Property]) -> None`; `main() -> int`
 
-**Yritysten yhteiset säännöt.** Kaikilla on `saapuminen`, `lemmikit`, `hiljaisuus`,
-`pysakointi`, `sauna`, `loppusiivous`, `liinavaatteet`, `peruutus` ja `internet`. Arvot eroavat
-yritysten välillä. Lisäksi mökeillä on `polttopuut` ja `vene`, hiihtokeskuksella
+**Yritysten yhteiset säännöt.** Kaikilla on taulukon 15 ensimmäistä aihetta (`saapuminen` –
+`internet`), joten jokaiseen omistajan listan kysymykseen löytyy vastaus joka kohteelle. Arvot
+eroavat yritysten välillä, ja avaimen luovutustapa on jokaisella eri. Lisäksi mökeillä on `polttopuut` ja `vene`, hiihtokeskuksella
 `suksisailytys`. Puuttuvat aiheet ovat tarkoituksellisia: niistä tulee kysymyksiä, joihin ei
 ole vastausta. `style` on 1–2 virkettä: mökit lämmin ja puhutteleva, kaupunkiasunnot lyhyt ja
 asiallinen, hiihtokeskus esitemäinen ja pidempi.
@@ -193,17 +233,17 @@ asiallinen, hiihtokeskus esitemäinen ja pidempi.
 |---|---|
 | Lähes sama nimi, osa 1 | esim. "Haapala"; lemmikit sallittu, oma maksu |
 | Lähes sama nimi, osa 2 | esim. "Haapalahti"; lemmikit kielletty, muu mahdollisimman samanlaista |
-| Monta poikkeusta | vähintään 6 aihetta poikkeaa yrityksen säännöistä |
+| Monta poikkeusta | vähintään 8 aihetta poikkeaa yrityksen säännöistä |
 | Ei poikkeuksia | `saannot: {}`; kaikki tulee yritykseltä |
 
-**Arvonta:** 16 kohdetta yritystä kohti. Jokainen poikkeaa yrityksen säännöistä 2–5 aiheessa, ja
+**Arvonta:** 16 kohdetta yritystä kohti. Jokainen poikkeaa yrityksen säännöistä 3–7 aiheessa, ja
 poikkeavan säännön on erottava yrityksen säännöstä. Nimet ja kadut tulevat yritystyypin
 listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat yritystyyppiin.
 
 - [ ] **Step 1: Kirjoita epäonnistuvat testit `test_properties.py`**
   - `test_same_seed_gives_same_properties` ja `test_different_seed_gives_different_properties`.
   - `test_every_override_differs_from_company_rule`.
-  - `test_each_property_overrides_two_to_five_topics`.
+  - `test_each_property_overrides_three_to_seven_topics`.
   - `test_names_are_unique_and_avoid_taken_names`.
   - `test_too_many_properties_raises`: määrä yli nimilistan → `CorpusError`.
   - `test_written_files_load_back_equal`: kirjoitus ja luku antavat samat oliot (kellonajat lainausmerkeissä).
@@ -214,8 +254,10 @@ listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat 
 - [ ] **Step 5: Kirjoita `test_committed_corpus.py`**
   - `test_three_companies_with_twenty_properties_each`.
   - `test_generated_properties_match_the_generator`: `generate_properties(..., SEED, 16, ...)` == repossa olevat `generoitu`-kohteet.
-  - `test_handwritten_cases_exist`: joka yrityksellä yksi kohde ilman poikkeuksia ja yksi, jolla niitä on vähintään 6.
+  - `test_handwritten_cases_exist`: joka yrityksellä yksi kohde ilman poikkeuksia ja yksi, jolla niitä on vähintään 8.
   - `test_each_company_lacks_at_least_one_topic`.
+  - `test_owner_question_topics_are_answerable_for_every_property`: `resolve_rules` antaa jokaiselle kohteelle kaikki omistajan listan aiheet.
+  - `test_yes_and_no_answers_both_occur`: jokaisen omistajan listan bool-kentän molemmat arvot esiintyvät aineistossa.
 - [ ] **Step 6:** `make check` → läpi. Omistaja silmäilee yritystiedostot ja muutaman kohteen.
 - [ ] **Step 7: Commit** `feat: kolme yritystä ja 60 kohdetta`
 
@@ -226,21 +268,33 @@ listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat 
 **Interfaces:**
 - Consumes: mallit tehtävästä 1
 - Produces:
-  - `class FactKind(StrEnum)`: `euro`, `time`, `days`, `percent`, `mbit`, `count`, `literal`, `flag`
-  - `@dataclass(frozen=True) class Fact: section: str; field: str; value: int | str | bool | time; kind: FactKind`
+  - `class FactKind(StrEnum)`: `euro`, `time`, `days`, `percent`, `mbit`, `count`, `literal`, `choice`, `flag`
+  - `@dataclass(frozen=True) class Fact: section: str; field: str; value: int | str | bool | time | StrEnum; kind: FactKind`
   - `company_facts(company: Company) -> list[Fact]`, `property_facts(prop: Property) -> list[Fact]`
   - `split_sections(text: str) -> dict[str, str]` (merkin aihe → kappale)
   - `check_text(text: str, facts: list[Fact], allowed_text: str = "") -> list[str]` (tyhjä lista = kelpaa)
 
-`section` on aiheen avain tai `perustiedot` (kohde: vieraiden ja makuuhuoneiden määrä) tai
+`section` on aiheen avain tai `perustiedot` (kohde: osoite, vieraiden ja makuuhuoneiden määrä) tai
 `yhteystiedot` (yritys). Kohteen teksti sisältää vain kohteen omat tiedot ja poikkeukset.
 Yrityksen säännöt ovat vain yrityksen tekstissä, joten haun on löydettävä oikea kerros.
 
 Hyväksytyt muodot, kun arvo on 15 tai 16:00: euro `15 €`, `15€`, `15 euroa` (taivutukset); aika
 `16.00`, `16:00`, `klo 16`, `kello 16`; `days` luku + `vrk`/`vuorokau…`/`päiv…`; `percent` luku +
 `%`/`prosent…`; `mbit` luku + `Mbit`; `count` pelkkä luku; `literal` täsmälleen sama teksti.
-Hinta 0 on `maksut…`/`ilmai…`/`veloituksetta`. `flag`: epätosi vaatii kappaleeseen kieltosanan
-(`ei`, `eivät`, `kielletty`, `ilman`, `lisämaksu…`, `erikseen`); toden voi tarkistaa vain ihminen.
+Hinta 0 on `maksut…`/`ilmai…`/`veloituksetta`.
+
+`choice` (avaimen paikka, siivoustapa, roskisten paikka, saunan tyyppi, lähtötehtävät): jokaisella
+arvolla on sanavartalot, joista jonkin pitää esiintyä, esim. `jatekatos` → `jätekatos`,
+`jätekatoks`. Vartalot tarvitaan, koska suomessa sana taipuu.
+
+`flag`: jokaisella kentällä on avainsana, esim. `syottotuoli` → `syöttötuol`. Epätosi vaatii
+virkkeen, jossa on avainsana ja kieltosana (`ei`, `eivät`, `kielletty`, `ilman`, `erikseen`).
+Tosi vaatii virkkeen, jossa on avainsana ilman kieltosanaa. Näin "vauvansänky löytyy,
+syöttötuolia ei ole" tarkistetaan oikein kumpaankin suuntaan.
+
+**Tarkistus ei huomaa** kahta samanlaista arvoa vaihtaneina paikkaa samassa kappaleessa
+(esim. saapumisaika ja takaraja) eikä kaikkia harhaanjohtavia sanamuotoja. Siksi omistaja
+lukee otoksen tehtävässä 6.
 
 - [ ] **Step 1: Kirjoita epäonnistuvat testit**
   - `test_accepted_forms` parametrisoituna kaikilla yllä olevilla muodoilla.
@@ -251,7 +305,9 @@ Hinta 0 on `maksut…`/`ilmai…`/`veloituksetta`. `flag`: epätosi vaatii kappa
   - `test_numbers_from_allowed_text_are_accepted_in_basics`: osoite `Rantatie 12` kelpaa kappaleessa `perustiedot`, ei muualla.
   - `test_missing_duplicate_and_unexpected_sections_are_reported`.
   - `test_text_before_first_marker_may_not_contain_numbers`.
-  - `test_forbidden_service_requires_negation`.
+  - `test_flags_are_checked_per_keyword`: vauvansänky tosi ja syöttötuoli epätosi; oikea teksti kelpaa, päinvastainen hylätään.
+  - `test_choice_accepts_inflected_forms`: `jätekatoksessa`, `vastaanotosta`, `keittiön pöydälle`; väärä paikka hylätään.
+  - `test_every_choice_and_flag_has_a_pattern`.
   - `test_zero_price_requires_free_wording`.
   - `test_every_rule_field_becomes_a_fact`: käy läpi kaikkien aihemallien kentät, jottei uusi kenttä jää tarkistuksen ulkopuolelle.
 - [ ] **Step 2:** `uv run pytest tests/corpus/test_facts.py -v` → FAIL.
@@ -332,8 +388,8 @@ Pahimmillaan (kaikki kolme yritystä käytetään) summat kolminkertaistuvat.
 - [ ] **Step 5: Lisää testit `test_committed_corpus.py`:iin**
   - `test_every_text_exists_is_current_and_passes_fact_check`: `text_problems(job) == []` jokaiselle.
   - `test_no_orphan_texts`: jokaisella tekstillä on YAML-lähde.
-- [ ] **Step 6: Omistaja tarkistaa otoksen:** kolme yritystekstiä ja 9 kohdetta. Huomio kieltoihin ja myöntöihin, koska koodi ei varmista myönteisiä väitteitä.
-- [ ] **Step 7: Päivitä dokumentaatio.** DECISIONS.md: tietomalli ja yhdistämissääntö, aineiston tuotanto ja tarkistus, valittu malli lukuineen. README: aineiston rakenne, komennot ja rajoitukset (numerosanat ja myönteiset väitteet jäävät ihmisen tarkistettaviksi). CLAUDE.md: nykytila ja komennot.
+- [ ] **Step 6: Omistaja tarkistaa otoksen:** kolme yritystekstiä ja 9 kohdetta. Huomio kellonaikojen merkitykseen (saapuminen, aikaistus, takaraja) ja kieltoihin, koska koodi ei varmista niitä täysin.
+- [ ] **Step 7: Päivitä dokumentaatio.** DECISIONS.md: tietomalli ja yhdistämissääntö, aineiston tuotanto ja tarkistus, valittu malli lukuineen. README: aineiston rakenne, komennot ja rajoitukset (numerosanat ja arvojen merkitys lauseessa jäävät ihmisen tarkistettaviksi). CLAUDE.md: nykytila ja komennot.
 - [ ] **Step 8:** `make check` → läpi, push, CI vihreä.
 - [ ] **Step 9: Commit** `feat: generoidut tekstit` ja `docs: vaihe 2 valmis`
 
