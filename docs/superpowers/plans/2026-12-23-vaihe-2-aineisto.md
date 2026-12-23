@@ -205,16 +205,16 @@ kohteen oman saapumisajan kanssa. Malli vaatii: `aikainen_aikaisintaan` < `alkae
 
 `source` tarvitaan vaiheessa 3: se kertoo, kummasta tekstistä oikea vastaus löytyy.
 
-- [ ] **Step 1: Kirjoita epäonnistuvat testit**
+- [x] **Step 1: Kirjoita epäonnistuvat testit**
   - `test_property_rule_wins`: yritys sallii lemmikit (15 €, 2 kpl), kohde kieltää → `sallittu is False`, lähde `property`.
   - `test_property_rule_replaces_whole_topic`: yritys 15 € ja 2 kpl, kohde 25 € ja 1 kpl → täsmälleen kohteen sääntö.
   - `test_company_rule_applies_when_property_is_silent`: lähde `company`.
   - `test_property_only_topic_is_included`.
   - `test_topic_missing_from_both_is_absent`: avain puuttuu, eli kysymykseen ei voi vastata.
-- [ ] **Step 2:** `uv run pytest tests/corpus/test_rules.py -v` → FAIL.
-- [ ] **Step 3: Toteuta `resolve_rules`.**
-- [ ] **Step 4:** `make check` → läpi.
-- [ ] **Step 5: Commit** `feat: kohteen sääntö voittaa yrityksen säännön`
+- [x] **Step 2:** `uv run pytest tests/corpus/test_rules.py -v` → FAIL.
+- [x] **Step 3: Toteuta `resolve_rules`.**
+- [x] **Step 4:** `make check` → läpi.
+- [x] **Step 5: Commit** `feat: kohteen sääntö voittaa yrityksen säännön`
 
 ### Tehtävä 3: Yritykset, vaikeat tapaukset ja kohteiden arvonta
 
