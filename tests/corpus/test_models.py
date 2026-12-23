@@ -13,6 +13,7 @@ from guest_rag.corpus.models import (
     Contact,
     CorpusModel,
     DepartureRule,
+    EquipmentRule,
     ExtraGuestsRule,
     FirewoodRule,
     InternetRule,
@@ -25,6 +26,8 @@ from guest_rag.corpus.models import (
     Rules,
     SaunaRule,
     SkiStorageRule,
+    TelevisionRule,
+    TelevisionType,
     Topic,
 )
 
@@ -114,13 +117,13 @@ def test_code_lock_rejects_key_places_and_others_require_them() -> None:
 
 @pytest.mark.parametrize(("sheets", "towels"), [(True, False), (False, True), (False, False)])
 def test_linen_fee_required_when_sheets_or_towels_missing(sheets: bool, towels: bool) -> None:
-    data = {"lakanat_sisaltyy": sheets, "pyyhkeet_sisaltyy": towels}
+    data = {"lakanat_sisaltyy": sheets, "pyyhkeet_sisaltyy": towels, "hajusteeton_pesu": True}
     LinenRule.model_validate(data | {"maksu_eur_hlo": 18})
     assert_rejected(LinenRule, data, "maksu_eur_hlo")
 
 
 def test_linen_fee_rejected_when_everything_is_included() -> None:
-    data = {"lakanat_sisaltyy": True, "pyyhkeet_sisaltyy": True}
+    data = {"lakanat_sisaltyy": True, "pyyhkeet_sisaltyy": True, "hajusteeton_pesu": False}
     LinenRule.model_validate(data)
     assert_rejected(LinenRule, data | {"maksu_eur_hlo": 18}, "maksu_eur_hlo")
 
@@ -143,7 +146,12 @@ def test_no_sauna_rejects_fee() -> None:
 @pytest.mark.parametrize(
     ("model", "flag", "value_when_used", "details"),
     [
-        (InternetRule, "saatavilla", True, {"nopeus_mbit": 100}),
+        (
+            InternetRule,
+            "saatavilla",
+            True,
+            {"nopeus_mbit": 100, "maksu_eur_vrk": 0, "salasana_loytyy": "opaskansio"},
+        ),
         (FirewoodRule, "sisaltyy", False, {"maksu_eur_sakki": 9}),
         (BoatRule, "kaytettavissa", True, {"maksu_eur_vrk": 0}),
         (SkiStorageRule, "saatavilla", True, {"maksu_eur_vrk": 5}),
@@ -163,6 +171,26 @@ def test_conditional_fields_of_other_topics(
 def test_children_items_are_independent() -> None:
     rule = ChildrenRule.model_validate({"vauvansanky": True, "syottotuoli": False})
     assert (rule.cot, rule.high_chair) == (True, False)
+
+
+def test_linen_must_say_whether_wash_is_fragrance_free() -> None:
+    data = {"lakanat_sisaltyy": True, "pyyhkeet_sisaltyy": True}
+    assert_rejected(LinenRule, data, "hajusteeton_pesu")
+    rule = LinenRule.model_validate(data | {"hajusteeton_pesu": True})
+    assert rule.fragrance_free is True
+
+
+def test_television_type_is_known() -> None:
+    assert TelevisionRule.model_validate({"tyyppi": "alytelevisio"}).type is TelevisionType.SMART
+    TelevisionRule.model_validate({"tyyppi": "tavallinen"})
+    TelevisionRule.model_validate({"tyyppi": "ei"})
+    assert_rejected(TelevisionRule, {"tyyppi": True}, "tyyppi")
+
+
+def test_equipment_items_are_independent() -> None:
+    rule = EquipmentRule.model_validate({"silitysrauta": True, "hiustenkuivaaja": False})
+    assert (rule.iron, rule.hair_dryer) == (True, False)
+    assert_rejected(EquipmentRule, {"silitysrauta": True}, "hiustenkuivaaja")
 
 
 def test_clock_time_rejects_integer() -> None:
@@ -195,7 +223,13 @@ def test_secret_fields_are_rejected() -> None:
     }
     assert Property.model_validate(prop).address == "Rantatie 12, Järvenranta"
     assert_rejected(Property, prop | {"ovikoodi": "1234"}, "ovikoodi")
-    internet = {"saatavilla": True, "nopeus_mbit": 100}
+    internet = {
+        "saatavilla": True,
+        "nopeus_mbit": 100,
+        "maksu_eur_vrk": 0,
+        "salasana_loytyy": "viesti",
+    }
+    InternetRule.model_validate(internet)
     assert_rejected(InternetRule, internet | {"salasana": "x"}, "salasana")
 
 

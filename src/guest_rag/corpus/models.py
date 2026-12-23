@@ -100,6 +100,18 @@ class SaunaType(StrEnum):
     NONE = "ei"
 
 
+class PasswordPlace(StrEnum):
+    MESSAGE = "viesti"  # sent to the guest before arrival
+    GUEST_FOLDER = "opaskansio"
+    ROUTER_LABEL = "reitittimen_tarra"
+
+
+class TelevisionType(StrEnum):
+    SMART = "alytelevisio"
+    BASIC = "tavallinen"
+    NONE = "ei"
+
+
 class ArrivalRule(TopicRule):
     start: ClockTime = Field(alias="alkaen")
     has_deadline: bool = Field(alias="takaraja")
@@ -190,6 +202,7 @@ class LinenRule(TopicRule):
 
     sheets_included: bool = Field(alias="lakanat_sisaltyy")
     towels_included: bool = Field(alias="pyyhkeet_sisaltyy")
+    fragrance_free: bool = Field(alias="hajusteeton_pesu")
     fee_eur_per_person: Price | None = Field(default=None, alias="maksu_eur_hlo")
 
     @model_validator(mode="after")
@@ -251,17 +264,30 @@ class CancellationRule(TopicRule):
 
 
 class InternetRule(TopicRule):
-    """Wi-Fi passwords are secrets and never part of the data set."""
+    """The Wi-Fi password is a secret: the data set only says where the guest finds it."""
 
     available: bool = Field(alias="saatavilla")
     speed_mbit: Annotated[int, Field(ge=1, le=999)] | None = Field(
         default=None, alias="nopeus_mbit"
     )
+    fee_eur_per_day: Price | None = Field(default=None, alias="maksu_eur_vrk")
+    password_place: PasswordPlace | None = Field(
+        default=None, alias="salasana_loytyy", strict=False
+    )
 
     @model_validator(mode="after")
     def _check(self) -> Self:
-        self._require_only_if(self.available, "speed_mbit")
+        self._require_only_if(self.available, "speed_mbit", "fee_eur_per_day", "password_place")
         return self
+
+
+class TelevisionRule(TopicRule):
+    type: TelevisionType = Field(alias="tyyppi", strict=False)
+
+
+class EquipmentRule(TopicRule):
+    iron: bool = Field(alias="silitysrauta")
+    hair_dryer: bool = Field(alias="hiustenkuivaaja")
 
 
 class FirewoodRule(TopicRule):
@@ -312,6 +338,8 @@ class Topic(StrEnum):
     QUIET_HOURS = "hiljaisuus"
     CANCELLATION = "peruutus"
     INTERNET = "internet"
+    TELEVISION = "televisio"
+    EQUIPMENT = "varusteet"
     FIREWOOD = "polttopuut"
     BOAT = "vene"
     SKI_STORAGE = "suksisailytys"
@@ -335,6 +363,8 @@ class Rules(CorpusModel):
     quiet_hours: QuietHoursRule | None = Field(default=None, alias="hiljaisuus")
     cancellation: CancellationRule | None = Field(default=None, alias="peruutus")
     internet: InternetRule | None = Field(default=None, alias="internet")
+    television: TelevisionRule | None = Field(default=None, alias="televisio")
+    equipment: EquipmentRule | None = Field(default=None, alias="varusteet")
     firewood: FirewoodRule | None = Field(default=None, alias="polttopuut")
     boat: BoatRule | None = Field(default=None, alias="vene")
     ski_storage: SkiStorageRule | None = Field(default=None, alias="suksisailytys")

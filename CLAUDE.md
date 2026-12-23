@@ -31,7 +31,7 @@ osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 | Vaihe 1 (runko) | Valmis ja yhdistetty mainiin 2026-12-17 (Lylled/automaticanswer#5, suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`). RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
 | Seuraavaksi | Vaihe 2 (aineisto): toteutussuunnitelma `docs/superpowers/plans/2026-12-23-vaihe-2-aineisto.md` on hyväksytty 2026-12-23. Tehtävä 1 (skeema ja YAML-lataus) on valmis, seuraavaksi tehtävä 2 (sääntöjen yhdistäminen). |
 | Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant, corpus/models, corpus/loader), `migrations/` 001–003, `tests/`. |
-| Testit ja CI | 100 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
+| Testit ja CI | 103 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
 | Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Mainin suojaussääntö vaatii PR:n, mutta ei vielä läpäistyä CI:tä: pakollisten tarkistusten lista on tyhjä. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan

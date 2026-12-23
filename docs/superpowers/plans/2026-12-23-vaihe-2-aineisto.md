@@ -56,6 +56,10 @@ Omistajan lista (2026-12-23). Vaiheen 3 testikysymykset johdetaan samoista kenti
 | Pitääkö siivota itse, mitä pitää tehdä lähtiessä? | `loppusiivous` |
 | Löytyykö lakanat ja pyyhkeet? | `liinavaatteet` |
 | Saako erilliset sängyt? | `vuoteet` |
+| Onko wifi, kuinka nopea, maksaako se, mistä salasana löytyy? | `internet` |
+| Onko televisio, onko se älytelevisio? | `televisio` |
+| Onko lakanat ja pyyhkeet pesty hajusteettomasti? | `liinavaatteet.hajusteeton_pesu` |
+| Löytyykö silitysrauta tai hiustenkuivaaja? | `varusteet` |
 
 ## Globaalit rajoitteet
 
@@ -130,14 +134,16 @@ Tiedostonimi ilman päätettä on yrityksen tai kohteen vakaa tunniste (`slug`, 
 | `lisavieraat` | `ExtraGuestsRule` | `sallittu`: bool, `enintaan`: 1–9?, `maksu_eur_hlo_yo`: hinta? |
 | `lapset` | `ChildrenRule` | `vauvansanky`: bool, `syottotuoli`: bool |
 | `vuoteet` | `BedsRule` | `erotettavissa`: bool, `pyydettava_etukateen`: bool? |
-| `liinavaatteet` | `LinenRule` | `lakanat_sisaltyy`: bool, `pyyhkeet_sisaltyy`: bool, `maksu_eur_hlo`: hinta? |
+| `liinavaatteet` | `LinenRule` | `lakanat_sisaltyy`: bool, `pyyhkeet_sisaltyy`: bool, `hajusteeton_pesu`: bool, `maksu_eur_hlo`: hinta? |
 | `loppusiivous` | `CleaningRule` | `tapa`: `sisaltyy`/`itse_tai_maksu`/`itse`, `maksu_eur`: hinta?, `lahtotehtavat`: lista arvoista `astiat`, `roskat`, `lakanat`, `imurointi` |
 | `jatteet` | `WasteRule` | `paikka`: `piha`/`jatekatos`/`parkkipaikka`/`kellari` |
 | `pysakointi` | `ParkingRule` | `paikkoja`: 0–9, `varattava_etukateen`: bool?, `maksu_eur_vrk`: hinta?, `sahkoauton_lataus`: bool? |
 | `sauna` | `SaunaRule` | `tyyppi`: `oma`/`yhteinen`/`ei`, `maksu_eur_kerta`: hinta? |
 | `hiljaisuus` | `QuietHoursRule` | `alkaa`, `paattyy`: kellonaika |
 | `peruutus` | `CancellationRule` | `maksuton_viimeistaan_vrk`: 1–90, `myohainen_veloitus_prosentti`: 1–100 |
-| `internet` | `InternetRule` | `saatavilla`: bool, `nopeus_mbit`: 1–999? |
+| `internet` | `InternetRule` | `saatavilla`: bool, `nopeus_mbit`: 1–999?, `maksu_eur_vrk`: hinta?, `salasana_loytyy`: `viesti`/`opaskansio`/`reitittimen_tarra`? |
+| `televisio` | `TelevisionRule` | `tyyppi`: `alytelevisio`/`tavallinen`/`ei` |
+| `varusteet` | `EquipmentRule` | `silitysrauta`: bool, `hiustenkuivaaja`: bool |
 | `polttopuut` | `FirewoodRule` | `sisaltyy`: bool, `maksu_eur_sakki`: hinta? |
 | `vene` | `BoatRule` | `kaytettavissa`: bool, `maksu_eur_vrk`: hinta? |
 | `suksisailytys` | `SkiStorageRule` | `saatavilla`: bool, `maksu_eur_vrk`: hinta? |
@@ -220,8 +226,8 @@ kohteen oman saapumisajan kanssa. Malli vaatii: `aikainen_aikaisintaan` < `alkae
 - Consumes: `load_company`, `load_corpus`, `Property`, `Rules`, `Origin`
 - Produces: `SEED = 20261223`; `generate_properties(company: Company, seed: int, count: int, taken_names: set[str]) -> list[Property]`; `write_properties(directory: Path, properties: list[Property]) -> None`; `main() -> int`
 
-**Yritysten yhteiset säännöt.** Kaikilla on taulukon 15 ensimmäistä aihetta (`saapuminen` –
-`internet`), joten jokaiseen omistajan listan kysymykseen löytyy vastaus joka kohteelle. Arvot
+**Yritysten yhteiset säännöt.** Kaikilla on taulukon 17 ensimmäistä aihetta (`saapuminen` –
+`varusteet`), joten jokaiseen omistajan listan kysymykseen löytyy vastaus joka kohteelle. Arvot
 eroavat yritysten välillä, ja avaimen luovutustapa on jokaisella eri. Lisäksi mökeillä on `polttopuut` ja `vene`, hiihtokeskuksella
 `suksisailytys`. Puuttuvat aiheet ovat tarkoituksellisia: niistä tulee kysymyksiä, joihin ei
 ole vastausta. `style` on 1–2 virkettä: mökit lämmin ja puhutteleva, kaupunkiasunnot lyhyt ja
@@ -283,7 +289,7 @@ Hyväksytyt muodot, kun arvo on 15 tai 16:00: euro `15 €`, `15€`, `15 euroa`
 `%`/`prosent…`; `mbit` luku + `Mbit`; `count` pelkkä luku; `literal` täsmälleen sama teksti.
 Hinta 0 on `maksut…`/`ilmai…`/`veloituksetta`.
 
-`choice` (avaimen paikka, siivoustapa, roskisten paikka, saunan tyyppi, lähtötehtävät): jokaisella
+`choice` (avaimen paikka, siivoustapa, roskisten paikka, saunan ja television tyyppi, wifi-salasanan paikka, lähtötehtävät): jokaisella
 arvolla on sanavartalot, joista jonkin pitää esiintyä, esim. `jatekatos` → `jätekatos`,
 `jätekatoks`. Vartalot tarvitaan, koska suomessa sana taipuu.
 
@@ -307,6 +313,7 @@ lukee otoksen tehtävässä 6.
   - `test_text_before_first_marker_may_not_contain_numbers`.
   - `test_flags_are_checked_per_keyword`: vauvansänky tosi ja syöttötuoli epätosi; oikea teksti kelpaa, päinvastainen hylätään.
   - `test_choice_accepts_inflected_forms`: `jätekatoksessa`, `vastaanotosta`, `keittiön pöydälle`; väärä paikka hylätään.
+  - `test_fragrance_free_wording`: "pesty hajusteettomasti" ja "pesty ilman hajusteita" ovat tosi, vaikka jälkimmäisessä on sana "ilman"; "pesuaine on hajustettua" on epätosi.
   - `test_every_choice_and_flag_has_a_pattern`.
   - `test_zero_price_requires_free_wording`.
   - `test_every_rule_field_becomes_a_fact`: käy läpi kaikkien aihemallien kentät, jottei uusi kenttä jää tarkistuksen ulkopuolelle.
@@ -340,7 +347,7 @@ JSON-muodosta (avaimet järjestyksessä) ja yrityksen `style`-kentästä, joten 
 **Kehotteen vaatimukset:** kirjoita suomeksi yrityksen tyylillä; käytä täsmälleen annettuja
 aiheita ja merkkejä; kirjoita jokainen luku numeroin ja yksikön kanssa, kellonajat muodossa
 `16.00`; älä keksi lukuja, palveluita tai sääntöjä; älä mainitse aiheita, joita ei annettu; ei
-numeroituja luetteloita; ovikoodeista ja salasanoista vain, että ne lähetetään ennen saapumista.
+numeroituja luetteloita; ei ovikoodeja eikä salasanoja: ovikoodi lähetetään ennen saapumista, ja wifi-salasanasta kerrotaan vain annettu paikka.
 
 - [ ] **Step 1: Kirjoita epäonnistuvat testit**
 
