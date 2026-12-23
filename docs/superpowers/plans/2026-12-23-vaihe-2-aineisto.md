@@ -154,7 +154,7 @@ kohteen oman saapumisajan kanssa. Malli vaatii: `aikainen_aikaisintaan` < `alkae
 `takaraja_klo` ja `viimeistaan` < `myohainen_viimeistaan`.
 `Contact`: `puhelin` (`^000 \d{3} \d{4}$`), `sahkoposti` (pääte `.example`).
 
-- [ ] **Step 1: Kirjoita epäonnistuvat testit**
+- [x] **Step 1: Kirjoita epäonnistuvat testit**
 
 `test_models.py`:
 - `test_allowed_pets_require_fee_and_limit`: `{"sallittu": True}` → `ValidationError`; `{"sallittu": True, "maksu_eur_yo": 0, "enintaan": 2}` kelpaa.
@@ -183,11 +183,11 @@ kohteen oman saapumisajan kanssa. Malli vaatii: `aikainen_aikaisintaan` < `alkae
 - `test_bad_slug_is_rejected`: `Iso Mökki.yaml`.
 - `test_missing_company_file_is_rejected`, `test_missing_corpus_directory_is_rejected`.
 
-- [ ] **Step 2:** `uv run pytest tests/corpus -v` → FAIL (moduuli puuttuu).
-- [ ] **Step 3: Toteuta `models.py`.** Kellonaika on `Annotated[time, BeforeValidator(...)]`, joka hyväksyy vain muodon `HH:MM`. Ehdolliset kentät tarkistaa `model_validator(mode="after")` yhteisellä apufunktiolla.
-- [ ] **Step 4: Toteuta `loader.py`.** `yaml.SafeLoader`in aliluokka hylkää toistuvat avaimet `construct_mapping`issa. `slug` tulee tiedostonimestä (yrityksellä kansiosta), ei YAML:stä. `CORPUS_DIR` päätellään kuten `MIGRATIONS_DIR`.
-- [ ] **Step 5:** `make check` → kaikki läpi.
-- [ ] **Step 6: Commit** `feat: aineiston skeema ja YAML-lataus`
+- [x] **Step 2:** `uv run pytest tests/corpus -v` → FAIL (moduuli puuttuu).
+- [x] **Step 3: Toteuta `models.py`.** Kellonaika on `Annotated[time, BeforeValidator(...)]`, joka hyväksyy vain muodon `HH:MM`. Ehdolliset kentät tarkistaa `model_validator(mode="after")` yhteisellä apufunktiolla.
+- [x] **Step 4: Toteuta `loader.py`.** `yaml.SafeLoader`in aliluokka hylkää toistuvat avaimet `construct_mapping`issa. `slug` tulee tiedostonimestä (yrityksellä kansiosta), ei YAML:stä. `CORPUS_DIR` päätellään kuten `MIGRATIONS_DIR`.
+- [x] **Step 5:** `make check` → kaikki läpi.
+- [x] **Step 6: Commit** `feat: aineiston skeema ja YAML-lataus`
 
 ### Tehtävä 2: Sääntöjen yhdistäminen
 
