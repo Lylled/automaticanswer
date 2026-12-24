@@ -264,7 +264,7 @@ listoista (vähintään 16 nimeä). Aiheet arvotaan vain niistä, jotka sopivat 
   - `test_each_company_lacks_at_least_one_topic`.
   - `test_owner_question_topics_are_answerable_for_every_property`: `resolve_rules` antaa jokaiselle kohteelle kaikki omistajan listan aiheet.
   - `test_yes_and_no_answers_both_occur`: jokaisen omistajan listan bool-kentän molemmat arvot esiintyvät aineistossa.
-- [ ] **Step 6:** `make check` → läpi. Omistaja silmäilee yritystiedostot ja muutaman kohteen.
+- [x] **Step 6:** `make check` → läpi. Omistaja silmäilee yritystiedostot ja muutaman kohteen.
 - [x] **Step 7: Commit** `feat: kolme yritystä ja 60 kohdetta`
 
 ### Tehtävä 4: Faktat ja tekstin tarkistus
@@ -302,7 +302,12 @@ syöttötuolia ei ole" tarkistetaan oikein kumpaankin suuntaan.
 (esim. saapumisaika ja takaraja) eikä kaikkia harhaanjohtavia sanamuotoja. Siksi omistaja
 lukee otoksen tehtävässä 6.
 
-- [ ] **Step 1: Kirjoita epäonnistuvat testit**
+**Tarkennukset toteutuksessa (2026-12-24):** kielto tarkistetaan lauseittain eikä virkkeittäin,
+jotta yllä oleva vauvansänkyesimerkki toimii. Arvot "ei saunaa", "ei televisiota", 0 autopaikkaa ja
+0 makuuhuonetta tarkistetaan kieltona. "Ilman lisämaksua" tarkoittaa maksutonta, ei kieltoa.
+Tarkistus ei myöskään huomaa tekstiä, joka sekä kertoo faktan oikein että kiistää sen.
+
+- [x] **Step 1: Kirjoita epäonnistuvat testit**
   - `test_accepted_forms` parametrisoituna kaikilla yllä olevilla muodoilla.
   - `test_number_inside_other_number_does_not_count`: fakta 15 €, teksti `115 €`, `15,50 €`, `0,15 €` → virhe.
   - `test_fact_in_wrong_section_does_not_count`: 15 € vain pysäköinnin kappaleessa, fakta lemmikeissä → virhe.
@@ -317,10 +322,10 @@ lukee otoksen tehtävässä 6.
   - `test_every_choice_and_flag_has_a_pattern`.
   - `test_zero_price_requires_free_wording`.
   - `test_every_rule_field_becomes_a_fact`: käy läpi kaikkien aihemallien kentät, jottei uusi kenttä jää tarkistuksen ulkopuolelle.
-- [ ] **Step 2:** `uv run pytest tests/corpus/test_facts.py -v` → FAIL.
-- [ ] **Step 3: Toteuta `facts.py`.** Lukujen rajat tarkistetaan ympäröivillä merkeillä (`(?<![\d.,:])` ja vastaava loppuun). Virkkeen lopettava piste ei saa hylätä lukua.
-- [ ] **Step 4:** `make check` → läpi.
-- [ ] **Step 5: Commit** `feat: tekstien faktojen deterministinen tarkistus`
+- [x] **Step 2:** `uv run pytest tests/corpus/test_facts.py -v` → FAIL.
+- [x] **Step 3: Toteuta `facts.py`.** Lukujen rajat tarkistetaan ympäröivillä merkeillä (`(?<![\d.,:])` ja vastaava loppuun). Virkkeen lopettava piste ei saa hylätä lukua.
+- [x] **Step 4:** `make check` → läpi.
+- [x] **Step 5: Commit** `feat: tekstien faktojen deterministinen tarkistus`
 
 ### Tehtävä 5: Tekstien generointi
 

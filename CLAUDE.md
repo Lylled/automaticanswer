@@ -23,15 +23,15 @@ trainee-hakuihin, ei tuote. Sen pitää osoittaa kaksi asiaa:
 Tärkein laatukriteeri: omistajan pitää pystyä perustelemaan haastattelussa jokainen
 osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 
-## 2. Nykytila (päivitetty 2026-12-23)
+## 2. Nykytila (päivitetty 2026-12-24)
 
 | Asia | Tila |
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
 | Vaihe 1 (runko) | Valmis ja yhdistetty mainiin 2026-12-17 (Lylled/automaticanswer#5, suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`). RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
-| Seuraavaksi | Vaihe 2 (aineisto): toteutussuunnitelma `docs/superpowers/plans/2026-12-23-vaihe-2-aineisto.md` on hyväksytty 2026-12-23. Tehtävät 1–3 (skeema, YAML-lataus, sääntöjen yhdistäminen, 3 yritystä ja 60 kohdetta) ovat valmiit, seuraavaksi tehtävä 4 (faktat ja tekstin tarkistus). |
-| Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant, corpus/models, corpus/loader, corpus/rules, corpus/properties), `corpus/` (aineisto YAML:nä), `migrations/` 001–003, `tests/`. |
-| Testit ja CI | 131 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
+| Seuraavaksi | Vaihe 2 (aineisto): toteutussuunnitelma `docs/superpowers/plans/2026-12-23-vaihe-2-aineisto.md` on hyväksytty 2026-12-23. Tehtävät 1–4 (skeema, YAML-lataus, sääntöjen yhdistäminen, 3 yritystä ja 60 kohdetta, tekstin faktojen tarkistus) ovat valmiit, seuraavaksi tehtävä 5 (tekstien generointi). |
+| Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant, corpus/models, corpus/loader, corpus/rules, corpus/properties, corpus/facts), `corpus/` (aineisto YAML:nä), `migrations/` 001–003, `tests/`. |
+| Testit ja CI | 204 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
 | Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Mainin suojaussääntö vaatii PR:n, mutta ei vielä läpäistyä CI:tä: pakollisten tarkistusten lista on tyhjä. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan
