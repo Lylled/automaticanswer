@@ -40,3 +40,8 @@ def load_app_settings(env: Mapping[str, str]) -> AppSettings:
 def load_migration_settings(env: Mapping[str, str]) -> MigrationSettings:
     admin_url, app_password = _require(env, "ADMIN_DATABASE_URL", "APP_DB_PASSWORD")
     return MigrationSettings(admin_database_url=admin_url, app_db_password=app_password)
+
+
+def load_anthropic_api_key(env: Mapping[str, str]) -> str:
+    (api_key,) = _require(env, "ANTHROPIC_API_KEY")
+    return api_key

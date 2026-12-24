@@ -1,4 +1,4 @@
-.PHONY: check lint typecheck test db-up db-down migrate run corpus-properties
+.PHONY: check lint typecheck test db-up db-down migrate run corpus-properties corpus-texts
 
 # The db-test service from compose.yaml. Its password is not a secret: the server only
 # holds throwaway test data in memory. Override by setting the variable yourself.
@@ -31,3 +31,8 @@ run:
 # Draws the generated properties of corpus/ again. Free and always gives the same result.
 corpus-properties:
 	uv run python -m guest_rag.corpus.properties
+
+# Writes the missing and outdated texts with a language model. COSTS MONEY without --dry-run.
+# Example: make corpus-texts ARGS="--model claude-haiku-5-5 --dry-run"
+corpus-texts:
+	uv run --env-file .env python -m guest_rag.corpus.texts $(ARGS)

@@ -354,7 +354,7 @@ aiheita ja merkkejä; kirjoita jokainen luku numeroin ja yksikön kanssa, kellon
 `16.00`; älä keksi lukuja, palveluita tai sääntöjä; älä mainitse aiheita, joita ei annettu; ei
 numeroituja luetteloita; ei ovikoodeja eikä salasanoja: ovikoodi lähetetään ennen saapumista, ja wifi-salasanasta kerrotaan vain annettu paikka.
 
-- [ ] **Step 1: Kirjoita epäonnistuvat testit**
+- [x] **Step 1: Kirjoita epäonnistuvat testit**
 
 `test_writer.py` (SDK-asiakkaan tilalla testiolio, ei verkkoa):
 - `test_returns_text_blocks_and_usage`: thinking-lohko ohitetaan, tekstilohko palautetaan.
@@ -373,11 +373,11 @@ numeroituja luetteloita; ei ovikoodeja eikä salasanoja: ovikoodi lähetetään 
 - `test_dry_run_makes_no_calls_and_lists_documents`.
 - `test_property_prompt_does_not_contain_company_rules`.
 
-- [ ] **Step 2:** `uv run pytest tests/corpus/test_writer.py tests/corpus/test_texts.py -v` → FAIL.
-- [ ] **Step 3: Toteuta `writer.py`.** `client.messages.create(model=..., max_tokens=16000, output_config={"effort": "medium"}, system=..., messages=...)`. Ajattelua ei säädetä (oletus on mukautuva). SDK hoitaa verkkovirheiden uusinnat. Virheet otetaan kiinni luokittain, ja viestiin tulee virheluokka, ei avainta.
-- [ ] **Step 4: Toteuta `texts.py`.** Tiedosto kirjoitetaan väliaikaisen tiedoston ja `Path.replace`n kautta vasta hyväksynnän jälkeen. Ajon lopuksi tulostetaan kutsut ja tokenit.
-- [ ] **Step 5:** `make check` → läpi ilman API-avainta.
-- [ ] **Step 6: Commit** `feat: tekstien generointi kielimallilla`
+- [x] **Step 2:** `uv run pytest tests/corpus/test_writer.py tests/corpus/test_texts.py -v` → FAIL.
+- [x] **Step 3: Toteuta `writer.py`.** `client.messages.create(model=..., max_tokens=16000, output_config={"effort": "medium"}, system=..., messages=...)`. Ajattelua ei säädetä (oletus on mukautuva). SDK hoitaa verkkovirheiden uusinnat. Virheet otetaan kiinni luokittain, ja viestiin tulee virheluokka, ei avainta.
+- [x] **Step 4: Toteuta `texts.py`.** Tiedosto kirjoitetaan väliaikaisen tiedoston ja `Path.replace`n kautta vasta hyväksynnän jälkeen. Ajon lopuksi tulostetaan kutsut ja tokenit.
+- [x] **Step 5:** `make check` → läpi ilman API-avainta.
+- [x] **Step 6: Commit** `feat: tekstien generointi kielimallilla`
 
 ### Tehtävä 6: Koe-erä, koko ajo ja dokumentaatio
 

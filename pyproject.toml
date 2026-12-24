@@ -5,6 +5,7 @@ description = "Multi-tenant RAG platform for accommodation guest messages"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.25.0",
     "fastapi>=0.168.1",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
