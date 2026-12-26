@@ -6,6 +6,7 @@ from guest_rag.corpus.loader import CORPUS_DIR, CompanyCorpus, load_corpus
 from guest_rag.corpus.models import Origin, Topic
 from guest_rag.corpus.properties import PROPERTIES_PER_COMPANY, SEED, generate_properties
 from guest_rag.corpus.rules import resolve_rules
+from guest_rag.corpus.texts import TextJob, build_jobs, text_problems
 
 # The topics behind the owner's list of guest questions (phase 2 plan).
 OWNER_TOPICS = {
@@ -29,6 +30,23 @@ OWNER_TOPICS = {
 @pytest.fixture(scope="module")
 def corpus() -> list[CompanyCorpus]:
     return load_corpus(CORPUS_DIR)
+
+
+@pytest.fixture(scope="module")
+def text_jobs(corpus: list[CompanyCorpus]) -> list[TextJob]:
+    return [job for c in corpus for job in build_jobs(c, c.directory / "tekstit")]
+
+
+def test_every_text_exists_is_current_and_passes_fact_check(text_jobs: list[TextJob]) -> None:
+    """Fails if the YAML changes but the text is not written again, or a text is edited wrong."""
+    assert len(text_jobs) == 63
+    problems = {job.slug: found for job in text_jobs if (found := text_problems(job))}
+    assert problems == {}
+
+
+def test_no_orphan_texts(text_jobs: list[TextJob]) -> None:
+    """Every text has a YAML source, so a removed property cannot stay in the search."""
+    assert set(CORPUS_DIR.rglob("tekstit/**/*.md")) == {job.path for job in text_jobs}
 
 
 def test_three_companies_with_twenty_properties_each(corpus: list[CompanyCorpus]) -> None:
