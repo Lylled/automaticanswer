@@ -399,12 +399,12 @@ Pahimmillaan (kaikki kolme yritystä käytetään) summat kolminkertaistuvat.
   Toteutui 2026-12-26: Haiku 5.5 hyväksyttiin 4/6 (0,03 $) ja Sonnet 5.5 5/6 (0,32 $), kumpikaan
   ei kertaakaan ensimmäisellä yrityksellä. Omistaja valitsi Sonnet 5.5:n. Tarkistus hylkäsi myös
   oikeita ilmauksia, joten se korjattiin ennen koko ajoa, ja hylätyt yritykset tallennetaan.
-- [ ] **Step 4: Aja `--dry-run`, kerro toteutuneeseen hintaan perustuva arvio ja aja koko erä luvan jälkeen.**
-- [ ] **Step 5: Lisää testit `test_committed_corpus.py`:iin**
+- [x] **Step 4: Aja `--dry-run`, kerro toteutuneeseen hintaan perustuva arvio ja aja koko erä luvan jälkeen.**
+- [x] **Step 5: Lisää testit `test_committed_corpus.py`:iin**
   - `test_every_text_exists_is_current_and_passes_fact_check`: `text_problems(job) == []` jokaiselle.
   - `test_no_orphan_texts`: jokaisella tekstillä on YAML-lähde.
 - [ ] **Step 6: Omistaja tarkistaa otoksen:** kolme yritystekstiä ja 9 kohdetta. Huomio kellonaikojen merkitykseen (saapuminen, aikaistus, takaraja) ja kieltoihin, koska koodi ei varmista niitä täysin.
-- [ ] **Step 7: Päivitä dokumentaatio.** DECISIONS.md: tietomalli ja yhdistämissääntö, aineiston tuotanto ja tarkistus, valittu malli lukuineen. README: aineiston rakenne, komennot ja rajoitukset (numerosanat ja arvojen merkitys lauseessa jäävät ihmisen tarkistettaviksi). CLAUDE.md: nykytila ja komennot.
+- [x] **Step 7: Päivitä dokumentaatio.** DECISIONS.md: tietomalli ja yhdistämissääntö, aineiston tuotanto ja tarkistus, valittu malli lukuineen. README: aineiston rakenne, komennot ja rajoitukset (numerosanat ja arvojen merkitys lauseessa jäävät ihmisen tarkistettaviksi). CLAUDE.md: nykytila ja komennot.
 - [ ] **Step 8:** `make check` → läpi, push, CI vihreä.
 - [ ] **Step 9: Commit** `feat: generoidut tekstit` ja `docs: vaihe 2 valmis`
 

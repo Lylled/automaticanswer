@@ -7,8 +7,9 @@ messages for several companies, with each company's data kept apart in one share
 database. It is a portfolio project. The aim is to measure retrieval quality and improve it
 based on the measurements, and to handle security, testing and tenant isolation properly.
 
-**Status:** phase 1 of 8 is done. The project skeleton, database, migrations and tenant isolation
-work; search, data and the user interface do not exist yet. The full plan is in
+**Status:** phase 1 of 8 is done and phase 2 (the data set) is being reviewed. The project
+skeleton, database, migrations, tenant isolation and data set exist; search, answers and the user
+interface do not exist yet. The full plan is in
 [the design document](docs/superpowers/specs/2026-12-09-rag-alusta-design.md) (in Finnish), and
 the reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
 
@@ -62,9 +63,32 @@ anyone noticing. CI runs the same checks on every push and pull request.
   tenant table lacks RLS or a proper policy, or if a view or function could run with rights that
   bypass RLS.
 
+## Data set
+
+`corpus/` holds invented data in Finnish: three companies (cottages, city apartments, a ski
+resort) with 20 properties each.
+
+- `yritys.yaml` has a company's common rules, and `kohteet/*.yaml` the details and exceptions of
+  each property. A property's rule for a topic replaces the company's rule for that topic. Twelve
+  properties are written by hand; the rest are drawn at random with a fixed seed.
+- `tekstit/` has the same facts as 63 texts for guests, written once by Claude Sonnet 5.5. Each
+  file starts with the model and a hash of its source data.
+- A text is accepted only if a deterministic check finds every fact in it and no unexplained
+  numbers. CI checks all texts on every change, so changing the YAML without writing the text
+  again fails the build.
+
+```bash
+make corpus-properties                                            # draws the properties, free
+make corpus-texts ARGS="--model claude-sonnet-5-5 --dry-run"      # lists texts to write, free
+make corpus-texts ARGS="--model claude-sonnet-5-5"                # writes them, COSTS MONEY
+```
+
 ## Known limitations
 
-- No search, data set, answer drafting or user interface yet. They come in phases 2 to 8.
+- The check of the texts does not understand Finnish. It cannot see invented details without
+  numbers (such as a fireplace), most contradictions, numbers written as words, or two values of
+  the same kind that have swapped places. A person has to read the texts for those.
+- No search, answer drafting or user interface yet. They come in phases 3 to 8.
 - RLS guards against application code that forgets a filter. It does not guard against SQL
   injection: code running as `app_user` could change the company setting itself. The first line
   of defence is that every query is parameterised, which the type checker enforces.

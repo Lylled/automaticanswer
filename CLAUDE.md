@@ -23,15 +23,16 @@ trainee-hakuihin, ei tuote. Sen pitää osoittaa kaksi asiaa:
 Tärkein laatukriteeri: omistajan pitää pystyä perustelemaan haastattelussa jokainen
 osa. Siksi isot päätökset tekee omistaja, ja ne kirjataan DECISIONS.md:hen.
 
-## 2. Nykytila (päivitetty 2026-12-24)
+## 2. Nykytila (päivitetty 2026-12-26)
 
 | Asia | Tila |
 |---|---|
 | Suunnitelma | Hyväksytty 2026-12-09 (Lylled/automaticanswer#1), laajennus 2026-12-11 (Lylled/automaticanswer#2). Molemmat mainissa. |
 | Vaihe 1 (runko) | Valmis ja yhdistetty mainiin 2026-12-17 (Lylled/automaticanswer#5, suunnitelma `docs/superpowers/plans/2026-12-16-vaihe-1-runko.md`). RLS tarkistettu aliagentilla 2026-12-17 ja löydökset korjattu. |
-| Seuraavaksi | Vaihe 2 (aineisto): toteutussuunnitelma `docs/superpowers/plans/2026-12-23-vaihe-2-aineisto.md` on hyväksytty 2026-12-23. Tehtävät 1–5 (skeema, YAML-lataus, sääntöjen yhdistäminen, 3 yritystä ja 60 kohdetta, tekstin faktojen tarkistus, tekstien generoinnin koodi) ovat valmiit, seuraavaksi tehtävä 6 (koe-erä ja koko ajo, maksullinen: kysy lupa). |
-| Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant, corpus/models, corpus/loader, corpus/rules, corpus/properties, corpus/facts, corpus/writer, corpus/texts), `corpus/` (aineisto YAML:nä), `migrations/` 001–003, `tests/`. |
-| Testit ja CI | 227 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
+| Vaihe 2 (aineisto) | Haarassa `claude/adoring-volta-j1oh6m`, suunnitelma `docs/superpowers/plans/2026-12-23-vaihe-2-aineisto.md`. Koodi, 3 yritystä, 60 kohdetta ja 63 tekstiä (Sonnet 5.5) ovat valmiit. |
+| Seuraavaksi | Omistaja lukee otoksen teksteistä (3 yritystekstiä ja 9 kohdetta). Sen jälkeen PR mainiin ja vaiheen 3 (haku ja lähtötason mittaus) toteutussuunnitelma. |
+| Koodi repossa | `src/guest_rag/` (config, api, db/migrate, db/tenant, corpus/models, corpus/loader, corpus/rules, corpus/properties, corpus/facts, corpus/writer, corpus/texts), `corpus/` (aineisto YAML:nä ja tekstit), `migrations/` 001–003, `tests/`. |
+| Testit ja CI | 246 testiä, `make db-up && make check`. GitHub Actions ajaa samat tarkistukset tietokannan kanssa. Pilviympäristössä Docker-daemon käynnistetään ensin komennolla `dockerd`. |
 | Avoimet asiat | Tagi `legacy-v0` (commit `359335e`) puuttuu GitHubista, koska pilviympäristö ei salli tagien pushia. Mainin suojaussääntö vaatii PR:n, mutta ei vielä läpäistyä CI:tä: pakollisten tarkistusten lista on tyhjä. |
 
 Omistaja halusi aloittaa hallitusti alusta, koska vanha koodi oli lähes kokonaan

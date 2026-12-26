@@ -176,3 +176,32 @@ answered from it.
 check also rejected correct wordings, which was fixed afterwards. Sonnet made mistakes too
 ("take the dishes away" instead of washing them), so a person still reads a sample. Sonnet 5.5 is
 also the comparison model for answering, so its results there must be read with the same caution.
+
+**Result of the full run (2026-12-26):** 63 of 63 texts accepted, 46 of them on the first attempt.
+Reading them all showed mistakes that the check had missed, and six texts were written again. One
+of them said the opposite of the data (scented detergent instead of fragrance-free). The cause was
+the prompt, which explained only the value `false` of that field; it now explains both, and the
+check rejects texts that claim both. In total 91 calls and $1.05.
+
+## 2026-12-26: Structured data first, texts from it
+
+**Context:** The project needs Finnish texts to search, and correct answers to measure against.
+
+**Options:** The design chose structured data that a model turns into texts over letting a model
+invent the texts freely (see the design's decision table).
+
+**Decision:** Decided by the owner in the design; the details were decided in the phase 2 plan.
+
+- The YAML files are the source of truth. A property's rule for a topic replaces the company's
+  whole rule for that topic; single fields are not merged.
+- A property's text has only its own details and exceptions, and the company's text the common
+  rules. The search must therefore find the right one of the two.
+- Texts are checked by code, not by another model, so the result is the same on every run and CI
+  can repeat it for free.
+
+**Rationale:** The correct answer to a test question can be read from the YAML instead of being
+judged by a person or a model.
+
+**Consequences:** The check is strict about wording and still misses some mistakes (see the known
+limitations in the README), so a person reads a sample. Changing the YAML means paying for new
+texts.
