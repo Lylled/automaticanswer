@@ -23,7 +23,7 @@ Lakanat sisältyvät hintaan. Pyyhkeet eivät sisälly hintaan, ja niiden maksu 
 <!-- aihe: sauna -->
 ## Sauna
 
-Sauna on yhteinen. Saunomisesta peritään 15 € kerta.
+Sauna on yhteinen. Saunomisesta peritään 15 € kerralta.
 
 <!-- aihe: hiljaisuus -->
 ## Hiljaisuus

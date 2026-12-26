@@ -47,7 +47,7 @@ Pysäköintipaikkoja on 1, ja se on varattava etukäteen. Paikka maksaa 15 € v
 
 <!-- aihe: sauna -->
 ## Sauna
-Sauna on yhteinen. Saunomisesta peritään 5 € kerta.
+Sauna on yhteinen. Saunomisesta peritään 5 € kerralta.
 
 <!-- aihe: televisio -->
 ## Televisio

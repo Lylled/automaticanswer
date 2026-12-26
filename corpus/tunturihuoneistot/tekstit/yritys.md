@@ -70,7 +70,7 @@ Huoneistoon kuuluu 1 pysäköintipaikka. Paikkaa ei tarvitse varata etukäteen, 
 <!-- aihe: sauna -->
 ## Sauna
 
-Sauna on yhteinen, ja sen käyttö maksaa 10 € kerta. Löylyissä rinneloman rasitukset unohtuvat nopeasti.
+Sauna on yhteinen, ja sen käyttö maksaa 10 € kerralta. Löylyissä rinneloman rasitukset unohtuvat nopeasti.
 
 <!-- aihe: hiljaisuus -->
 ## Yörauha

@@ -17,7 +17,7 @@ Asuntoon on saatavilla vauvansänky. Syöttötuoli on myös käytettävissä.
 
 <!-- aihe: sauna -->
 ## Sauna
-Sauna on yhteinen. Saunomisesta peritään 15 € kerta.
+Sauna on yhteinen. Saunomisesta peritään 15 € kerralta.
 
 <!-- aihe: peruutus -->
 ## Peruutusehdot

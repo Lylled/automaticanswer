@@ -28,7 +28,7 @@ Vauvansänkyä ei ole. Syöttötuolia ei ole.
 <!-- aihe: sauna -->
 ## Sauna
 
-Sauna on yhteinen. Saunomisesta peritään 10 € kerta.
+Sauna on yhteinen. Saunomisesta peritään 10 € kerralta.
 
 <!-- aihe: varusteet -->
 ## Varusteet

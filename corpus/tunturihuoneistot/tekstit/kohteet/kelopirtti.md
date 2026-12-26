@@ -30,7 +30,7 @@ Kelopirtin yhteydessä on 1 pysäköintipaikka. Paikka on varattava etukäteen, 
 <!-- aihe: sauna -->
 ## Löylyä tunturin kupeessa
 
-Sauna on yhteinen. Saunomisen hinta on 15 € kerta. Lauteilla on hyvä hetki rauhoittua pitkän päivän jälkeen ja antaa tunturin hiljaisuuden laskeutua mieleen.
+Sauna on yhteinen. Saunomisen hinta on 15 € kerralta. Lauteilla on hyvä hetki rauhoittua pitkän päivän jälkeen ja antaa tunturin hiljaisuuden laskeutua mieleen.
 
 <!-- aihe: internet -->
 ## Verkkoyhteys

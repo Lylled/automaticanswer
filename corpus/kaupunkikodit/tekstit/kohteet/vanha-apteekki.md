@@ -30,7 +30,7 @@ Lakanat sisältyvät hintaan. Pesuaine on hajusteetonta. Pyyhkeet eivät sisäll
 <!-- aihe: sauna -->
 ## Sauna
 
-Sauna on yhteinen. Saunomisesta peritään 5 € kerta.
+Sauna on yhteinen. Saunomisesta peritään 5 € kerralta.
 
 <!-- aihe: televisio -->
 ## Televisio

@@ -18,7 +18,7 @@ Roskikset ovat kellarissa.
 <!-- aihe: sauna -->
 ## Sauna
 
-Sauna on yhteinen. Saunan käyttö maksaa 15 € kerta.
+Sauna on yhteinen. Saunan käyttö maksaa 15 € kerralta.
 
 <!-- aihe: varusteet -->
 ## Varusteet
