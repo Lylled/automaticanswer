@@ -393,9 +393,12 @@ Pahimmillaan (kaikki kolme yritystä käytetään) summat kolminkertaistuvat.
 
 **Files:** Create: `corpus/*/tekstit/**`. Modify: `tests/corpus/test_committed_corpus.py`, `DECISIONS.md`, `README.md`, `CLAUDE.md`
 
-- [ ] **Step 1: Pyydä omistajalta lupa koe-erään ja varmista API-avain.** Avain ja pääsy osoitteeseen `api.anthropic.com` tarvitaan. Avainta ei liitetä keskusteluun.
-- [ ] **Step 2: Aja koe-erä molemmilla malleilla** (yksi yritysteksti ja yksi käsin kirjoitettu kohde jokaiselta yritykseltä) kansioihin repon ulkopuolelle (`--out`). Kirjaa ensimmäisellä yrityksellä hyväksytyt, tokenit ja todellinen hinta.
-- [ ] **Step 3: Omistaja lukee tekstit rinnakkain ja valitsee mallin.** Muista mainita: jos sama malli kirjoittaa aineiston ja vastaa kysymyksiin, tulos voi näyttää liian hyvältä.
+- [x] **Step 1: Pyydä omistajalta lupa koe-erään ja varmista API-avain.** Avain ja pääsy osoitteeseen `api.anthropic.com` tarvitaan. Avainta ei liitetä keskusteluun.
+- [x] **Step 2: Aja koe-erä molemmilla malleilla** (yksi yritysteksti ja yksi käsin kirjoitettu kohde jokaiselta yritykseltä) kansioihin repon ulkopuolelle (`--out`). Kirjaa ensimmäisellä yrityksellä hyväksytyt, tokenit ja todellinen hinta.
+- [x] **Step 3: Omistaja lukee tekstit rinnakkain ja valitsee mallin.** Muista mainita: jos sama malli kirjoittaa aineiston ja vastaa kysymyksiin, tulos voi näyttää liian hyvältä.
+  Toteutui 2026-12-26: Haiku 5.5 hyväksyttiin 4/6 (0,03 $) ja Sonnet 5.5 5/6 (0,32 $), kumpikaan
+  ei kertaakaan ensimmäisellä yrityksellä. Omistaja valitsi Sonnet 5.5:n. Tarkistus hylkäsi myös
+  oikeita ilmauksia, joten se korjattiin ennen koko ajoa, ja hylätyt yritykset tallennetaan.
 - [ ] **Step 4: Aja `--dry-run`, kerro toteutuneeseen hintaan perustuva arvio ja aja koko erä luvan jälkeen.**
 - [ ] **Step 5: Lisää testit `test_committed_corpus.py`:iin**
   - `test_every_text_exists_is_current_and_passes_fact_check`: `text_problems(job) == []` jokaiselle.

@@ -123,6 +123,20 @@ def test_gives_up_after_three_attempts_and_writes_nothing(company_dir: Path) -> 
     assert not job.path.exists()
 
 
+def test_rejected_attempts_are_saved_with_their_problems(company_dir: Path) -> None:
+    _, job = jobs(company_dir)
+    rejected = company_dir / "tekstit" / "kohteet" / "haapala.rejected.txt"
+
+    generate(job, FakeWriter(WITHOUT_FEE, WITHOUT_FEE.replace("3.", "4."), PROPERTY_TEXT))
+    saved = rejected.read_text(encoding="utf-8")
+    assert WITHOUT_FEE in saved
+    assert "enintään 4." in saved
+    assert "lemmikit.maksu_eur_yo" in saved
+
+    generate(job, FakeWriter(PROPERTY_TEXT))
+    assert not rejected.exists()  # only the attempts of the latest run
+
+
 def test_failed_regeneration_keeps_old_file(company_dir: Path) -> None:
     _, job = jobs(company_dir)
     generate(job, FakeWriter(PROPERTY_TEXT))

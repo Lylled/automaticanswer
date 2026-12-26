@@ -33,6 +33,6 @@ corpus-properties:
 	uv run python -m guest_rag.corpus.properties
 
 # Writes the missing and outdated texts with a language model. COSTS MONEY without --dry-run.
-# Example: make corpus-texts ARGS="--model claude-haiku-5-5 --dry-run"
+# Example: make corpus-texts ARGS="--model claude-sonnet-5-5 --dry-run"
 corpus-texts:
 	uv run --env-file .env python -m guest_rag.corpus.texts $(ARGS)

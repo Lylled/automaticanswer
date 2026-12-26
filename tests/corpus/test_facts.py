@@ -253,6 +253,9 @@ def test_choice_accepts_inflected_forms(fact: Fact, right: str, wrong: str) -> N
         ("Tekstiilit on pesty ilman hajusteita.", True),
         ("Pesuaine on hajusteeton.", True),
         ("Pesussa ei käytetä hajusteita.", True),
+        ("Pesuaine on hajustamaton.", True),
+        ("Tekstiilit pestään hajustamattomalla pesuaineella.", True),
+        ("Pesuaine ei ole hajustamatonta.", False),
         ("Pesuaine on hajustettua.", False),
         ("Tekstiilejä ei ole pesty hajusteettomasti.", False),
         ("Pesuaineessa on hajusteita.", False),
@@ -261,6 +264,52 @@ def test_choice_accepts_inflected_forms(fact: Fact, right: str, wrong: str) -> N
 def test_fragrance_free_wording(body: str, fragrance_free: bool) -> None:
     assert passes(body, flag("liinavaatteet", "hajusteeton_pesu", fragrance_free))
     assert not passes(body, flag("liinavaatteet", "hajusteeton_pesu", not fragrance_free))
+
+
+@pytest.mark.parametrize(
+    ("task", "body"),
+    [
+        (DepartureTask.DISHES, "Huolehdi ennen lähtöä astioista."),
+        (DepartureTask.DISHES, "Muista astioiden pesu."),
+        (DepartureTask.TRASH, "Huolehdi ennen lähtöä roskista."),
+        (DepartureTask.TRASH, "Muista roskien vienti."),
+    ],
+)
+def test_departure_tasks_in_plural_forms(task: DepartureTask, body: str) -> None:
+    assert passes(body, Fact("loppusiivous", "lahtotehtavat", task, FactKind.CHOICE))
+
+
+def test_place_of_bins_is_not_a_departure_task() -> None:
+    trash = Fact("loppusiivous", "lahtotehtavat", DepartureTask.TRASH, FactKind.CHOICE)
+    assert not passes("Roskikset ovat pihalla.", trash)
+
+
+@pytest.mark.parametrize(
+    ("body", "has_deadline"),
+    [
+        ("Ole perillä klo 21.00 mennessä.", True),
+        ("Saapumisaikaa ei ole rajattu.", False),
+        ("Saapumisaikaa ei ole rajoitettu.", False),
+    ],
+)
+def test_arrival_deadline_wording(body: str, has_deadline: bool) -> None:
+    clock = Fact("saapuminen", "takaraja_klo", time(21), FactKind.TIME)
+    facts = [clock] if has_deadline else []
+    assert passes(body, flag("saapuminen", "takaraja", has_deadline), *facts)
+    assert not passes(body, flag("saapuminen", "takaraja", not has_deadline), *facts)
+
+
+def test_maximum_number_of_guests_may_be_repeated_with_extra_guests() -> None:
+    guests = Fact("perustiedot", "vieraita_enintaan", 10, FactKind.COUNT)
+    no_extra = flag("lisavieraat", "sallittu", False)
+    basics = section("perustiedot", "Tilaa on 10 vieraalle.")
+
+    def problems(body: str) -> list[str]:
+        return check_text(basics + section("lisavieraat", body), [guests, no_extra])
+
+    assert problems("Lisävieraita ei voi ottaa, sillä vieraita saa olla enintään 10.") == []
+    assert len(problems("Lisävieraita ei voi ottaa, sillä vieraita saa olla enintään 11.")) == 1
+    assert len(problems("Lisävieraita ei voi ottaa, ja maksu on 10 €.")) == 1
 
 
 def test_washing_does_not_answer_whether_linen_is_included() -> None:

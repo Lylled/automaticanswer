@@ -150,3 +150,29 @@ show total row counts. Avoiding that would need random ids (UUID) or a database 
 company; it is accepted as a known limitation. All tenant queries must run inside
 `tenant_transaction()`. The `app_user` password is set by the migration command from
 `APP_DB_PASSWORD`, because a SQL file cannot read environment variables.
+
+## 2026-12-26: Claude Sonnet 5.5 writes the data set
+
+**Context:** A language model writes 63 Finnish texts once from the YAML data. A trial wrote the
+same 6 texts with two models, at most three attempts each.
+
+**Options:**
+
+| | Haiku 5.5 | Sonnet 5.5 |
+|---|---|---|
+| Accepted by the fact check | 4 of 6 | 5 of 6 |
+| Accepted on the first attempt | 0 of 6 | 0 of 6 |
+| Cost of the trial | $0.03 | $0.32 |
+| Estimate for 63 texts | $0.35 | $3.40 |
+
+**Decision:** Sonnet 5.5, chosen by the owner after the trial.
+
+**Rationale:** Its Finnish was more natural. Haiku invented details that the check cannot see, such
+as advice to book a sauna slot. The difference in cost is about $3, paid once. Haiku 5.5 is the
+default model for answering, and results could look too good if the same model wrote the data and
+answered from it.
+
+**Consequences:** The trial is small, and the acceptance counts are not a fair comparison: the fact
+check also rejected correct wordings, which was fixed afterwards. Sonnet made mistakes too
+("take the dishes away" instead of washing them), so a person still reads a sample. Sonnet 5.5 is
+also the comparison model for answering, so its results there must be read with the same caution.

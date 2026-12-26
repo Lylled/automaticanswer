@@ -2,8 +2,9 @@
 
 ``make corpus-texts ARGS="--model MODEL"`` costs money, so it is run by hand and never in tests
 or CI. Each text is accepted only if ``check_text`` finds every fact in it and nothing invented; a
-rejected text is written again with the list of problems. Only accepted texts are saved, and a
-new run writes only the missing and outdated ones, so an interrupted run can simply be repeated.
+rejected text is written again with the list of problems. Only accepted texts are saved as texts,
+and a new run writes only the missing and outdated ones, so an interrupted run can simply be
+repeated. Rejected attempts go to ``NAME.rejected.txt`` (not in git), to show why they failed.
 
 Every file starts with the model that wrote it and a hash of the source data. If the YAML changes,
 the hash no longer matches and the text is known to be out of date.
@@ -180,6 +181,14 @@ def _save(job: TextJob, model: str, text: str) -> None:
     temporary.replace(job.path)
 
 
+def _save_rejected(path: Path, attempt: int, problems: list[str], text: str) -> None:
+    """Add a rejected attempt to the file that a person reads to see what went wrong."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    reasons = "\n".join(f"- {problem}" for problem in problems)
+    with path.open("a", encoding="utf-8") as file:
+        file.write(f"=== Attempt {attempt} ===\n{reasons}\n\n{text}\n")
+
+
 def generate(job: TextJob, writer: TextWriter, max_attempts: int = 3) -> Completion:
     """Write, check and save one text. Returns it with the tokens of all attempts together.
 
@@ -188,7 +197,9 @@ def generate(job: TextJob, writer: TextWriter, max_attempts: int = 3) -> Complet
     prompt = job.prompt
     input_tokens = output_tokens = 0
     problems: list[str] = []
-    for _ in range(max_attempts):
+    rejected = job.path.with_suffix(".rejected.txt")
+    rejected.unlink(missing_ok=True)
+    for attempt in range(1, max_attempts + 1):
         answer = writer.write(job.system, prompt)
         input_tokens += answer.input_tokens
         output_tokens += answer.output_tokens
@@ -197,6 +208,7 @@ def generate(job: TextJob, writer: TextWriter, max_attempts: int = 3) -> Complet
         if not problems:
             _save(job, writer.model, text)
             return Completion(text, input_tokens, output_tokens)
+        _save_rejected(rejected, attempt, problems, text)
         prompt = (
             f"{job.prompt}\n\nTarkistus hylkäsi edellisen version. Korjaa nämä puutteet ja "
             "kirjoita koko teksti uudelleen:\n"

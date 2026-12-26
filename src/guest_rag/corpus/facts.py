@@ -132,8 +132,8 @@ _CHOICES: dict[tuple[str, str], str] = {
     (Topic.CLEANING, CleaningMethod.INCLUDED): r"sisälty|kuuluu",
     (Topic.CLEANING, CleaningMethod.SELF_OR_FEE): r"\bitse\b|omatoimi",
     (Topic.CLEANING, CleaningMethod.SELF): r"\bitse\b|omatoimi",
-    (Topic.CLEANING, DepartureTask.DISHES): r"astia|tiska|tiski",
-    (Topic.CLEANING, DepartureTask.TRASH): r"roska|jäte|jätte",
+    (Topic.CLEANING, DepartureTask.DISHES): r"astia|astioi|tiska|tiski",
+    (Topic.CLEANING, DepartureTask.TRASH): r"roska|roski(?:a|en|sta)\b|jäte|jätte",
     (Topic.CLEANING, DepartureTask.SHEETS): r"lakan|liinavaat|vuodevaat",
     (Topic.CLEANING, DepartureTask.VACUUMING): r"imuro",
     (Topic.WASTE, WastePlace.YARD): r"piha",
@@ -152,7 +152,7 @@ _CHOICES: dict[tuple[str, str], str] = {
 # (section, field) -> word stems that show which clause answers the question.
 _FLAGS: dict[tuple[str, str], str] = {
     (BASICS, "makuuhuoneita"): r"makuuhuo",
-    (Topic.ARRIVAL, "takaraja"): r"takaraj|viimeistään",
+    (Topic.ARRIVAL, "takaraja"): r"takaraj|viimeistään|mennessä|rajat|rajoit",
     (Topic.ARRIVAL, "aikainen_mahdollinen"): r"aikaisem|aikainen|aikaise|aikaist|aiem",
     (Topic.DEPARTURE, "myohainen_mahdollinen"): r"myöhem|myöhäi|myöhen|myöhäs|pidem",
     (Topic.PETS, "sallittu"): r"lemmik|eläi|koir|kiss",
@@ -179,7 +179,7 @@ _FLAGS: dict[tuple[str, str], str] = {
 
 _FRAGRANCE_FIELD = "hajusteeton_pesu"
 _FRAGRANCE = re.compile(_FLAGS[Topic.LINEN, _FRAGRANCE_FIELD])
-_FRAGRANCE_FREE = re.compile(r"hajusteet(on|tom)")
+_FRAGRANCE_FREE = re.compile(r"hajusteet(?:on|tom)|hajustama(?:ton|ttom)")
 
 _WITHOUT_FEE = r"ilman (?:erillistä |eri )?(?:lisä)?maksua"
 # "Without a fee" is not a negation: "the boat is available without a fee".
@@ -326,12 +326,15 @@ def check_text(text: str, facts: list[Fact], allowed_text: str = "") -> list[str
     """Return the problems of a generated text; an empty list means that it is accepted.
 
     Numbers in ``allowed_text`` (such as the property's address) are accepted in the section of
-    basic details in addition to the facts.
+    basic details in addition to the facts. The section about extra guests may repeat the maximum
+    number of guests, because the two belong together ("no extra guests, 10 is the maximum").
     """
     intro, sections = _split(text)
     bodies = dict(sections)
     expected = list(dict.fromkeys(fact.section for fact in facts))
     counts = Counter(topic for topic, _ in sections)
+
+    max_guests = [f for f in facts if (f.section, f.field) == (BASICS, "vieraita_enintaan")]
 
     problems = [f"{name}: section is missing" for name in expected if name not in bodies]
     problems += [f"{name}: section occurs twice or more" for name, n in counts.items() if n > 1]
@@ -343,9 +346,10 @@ def check_text(text: str, facts: list[Fact], allowed_text: str = "") -> list[str
         own_facts = [fact for fact in facts if fact.section == name]
         found = (_problem(fact, bodies[name]) for fact in own_facts)
         problems += [problem for problem in found if problem is not None]
+        repeatable = max_guests if name == Topic.EXTRA_GUESTS else []
         allowed = allowed_text if name in (BASICS, CONTACT) else ""
         problems += [
             f"{name}: number {number} is not in the data (or has a wrong unit)"
-            for number in _unknown_numbers(bodies[name], own_facts, allowed)
+            for number in _unknown_numbers(bodies[name], own_facts + repeatable, allowed)
         ]
     return problems
