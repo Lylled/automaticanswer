@@ -73,7 +73,7 @@ _NOTES = {
     Topic.EXTRA_GUESTS: "lisävieraat = vieraat tavallisen enimmäismäärän lisäksi",
     Topic.BEDS: "erotettavissa = parivuoteen saa kahdeksi erilliseksi sängyksi",
     Topic.LINEN: "maksu henkilöltä koskee vain niitä tekstiilejä, jotka eivät sisälly hintaan; "
-    "hajusteeton_pesu false = pesuaine on hajustettua",
+    "hajusteeton_pesu true = pesuaine on hajusteetonta, false = pesuaine on hajustettua",
     Topic.CLEANING: "itse = vieras siivoaa itse; itse_tai_maksu = vieras siivoaa itse tai maksaa "
     "siivouksesta; lahtotehtavat = mitä vieraan pitää aina tehdä ennen lähtöä",
     Topic.WASTE: "paikka = missä roskikset ovat",
@@ -203,7 +203,7 @@ def generate(job: TextJob, writer: TextWriter, max_attempts: int = 3) -> Complet
         answer = writer.write(job.system, prompt)
         input_tokens += answer.input_tokens
         output_tokens += answer.output_tokens
-        text = answer.text.strip() + "\n"
+        text = answer.text.replace("\u00ad", "").strip() + "\n"  # no invisible hyphens
         problems = _body_problems(job, text)
         if not problems:
             _save(job, writer.model, text)

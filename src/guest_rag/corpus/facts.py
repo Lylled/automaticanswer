@@ -270,7 +270,12 @@ def _problem(fact: Fact, body: str) -> str | None:
     if fact.kind is FactKind.FLAG:
         # Look the words up first, so that a field without any is an error, not a problem.
         words = _FLAGS[fact.section, fact.field]
-        if any(_flag_value(fact, clause) == fact.value for clause in _clauses(body)):
+        answers = {_flag_value(fact, clause) for clause in _clauses(body)}
+        if fact.field == _FRAGRANCE_FIELD and answers >= {True, False}:
+            # Allergic guests rely on this one. For other fields a correct text often seems to
+            # contradict itself ("one pet is welcome, a second one is not"), so it is allowed.
+            return f"{where}: the text says both that the washing is fragrance-free and that not"
+        if fact.value in answers:
             return None
         answer = "yes, in a clause without a negation" if fact.value else "no, with a negation"
         return f"{where}: expected the answer {answer} (word stems: {words})"

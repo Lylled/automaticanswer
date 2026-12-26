@@ -312,6 +312,12 @@ def test_maximum_number_of_guests_may_be_repeated_with_extra_guests() -> None:
     assert len(problems("Lisävieraita ei voi ottaa, ja maksu on 10 €.")) == 1
 
 
+def test_contradicting_fragrance_claims_are_rejected() -> None:
+    """From a real text: neither clause has a negation, so one of them always seemed to fit."""
+    body = "Pesuaine on hajustettua, mutta hajusteeton pesu on poissa valikoimasta."
+    assert not passes(body, flag("liinavaatteet", "hajusteeton_pesu", True))
+
+
 def test_washing_does_not_answer_whether_linen_is_included() -> None:
     body = "Lakanat eivät sisälly hintaan. Lakanat on pesty hajusteettomasti."
     assert passes(body, flag("liinavaatteet", "lakanat_sisaltyy", False))

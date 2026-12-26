@@ -269,3 +269,24 @@ def test_prompt_has_the_data_and_the_style(company_dir: Path) -> None:
     assert "Lämmin ja puhutteleva." in prop.system
     for expected in ("Haapatie 4, Hopeajärvi", "maksu_eur_yo: 15", "<!-- aihe: lemmikit -->"):
         assert expected in prop.prompt
+
+
+@pytest.mark.parametrize("value", ["true", "false"])
+def test_prompt_explains_both_values_of_fragrance_free(company_dir: Path, value: str) -> None:
+    """With only false explained, the model wrote "scented" for true as well."""
+    linen = (
+        "  liinavaatteet: {lakanat_sisaltyy: true, pyyhkeet_sisaltyy: true, "
+        f"hajusteeton_pesu: {value}}}\n"
+    )
+    path = company_dir / "kohteet" / "haapala.yaml"
+    path.write_text(PROPERTY + linen, encoding="utf-8")
+    _, prop = jobs(company_dir)
+    assert "hajusteeton_pesu true = pesuaine on hajusteetonta" in prop.prompt
+    assert "false = pesuaine on hajustettua" in prop.prompt
+
+
+def test_invisible_hyphens_are_removed(company_dir: Path) -> None:
+    """The model sometimes adds soft hyphens, which would hide the word from the text search."""
+    _, job = jobs(company_dir)
+    generate(job, FakeWriter(PROPERTY_TEXT.replace("tervetulleita", "terve\u00adtulleita")))
+    assert job.path.read_text(encoding="utf-8").endswith(PROPERTY_TEXT)
